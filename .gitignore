@@ -7,3 +7,6 @@ ios/vendor/
 ios/build-tests/
 *.m4a
 .DS_Store
+app/src/cn/assets/
+app/src/cn/jniLibs/
+app/libs/

@@ -31,6 +31,11 @@ final class Listener implements RecognitionListener {
         void result(String text, float confidence, int error);
     }
     interface Download { void on(boolean ok); }
+    interface Detected { void on(String text, String lang); }
+
+    /** 国内版总是先录音再识别，见 cn 目录。 */
+    static final boolean RECORDS = false;
+    void detect(byte[] pcm, Detected d) { throw new UnsupportedOperationException(); }
 
     static final String SPEECH = "com.google.android.tts", GOOGLE = "com.google.android.googlequicksearchbox";
 

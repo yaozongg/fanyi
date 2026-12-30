@@ -1,0 +1,122 @@
+package com.fanyi.app;
+
+import android.content.Context;
+import android.media.AudioAttributes;
+import android.media.AudioFormat;
+import android.media.AudioTrack;
+import android.util.Log;
+
+import com.k2fsa.sherpa.onnx.GeneratedAudio;
+import com.k2fsa.sherpa.onnx.OfflineTts;
+import com.k2fsa.sherpa.onnx.OfflineTtsConfig;
+import com.k2fsa.sherpa.onnx.OfflineTtsMatchaModelConfig;
+import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig;
+import com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.function.Consumer;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+
+/** 自带人声：中文 Matcha（女声，男声用降调代替），英文 Piper（男女各一）。 */
+final class BuiltIn {
+    private static final float LOW = 0.8f; // 中文男声：放慢采样率降调，同时加快语速抵消
+
+    private final Context ctx;
+    private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private final Map<String, OfflineTts> voices = new HashMap<>(); // 只在 io 线程碰
+    private volatile int turn;
+
+    BuiltIn(Context c) { ctx = c; }
+
+    static boolean speaks(Locale l) { return l.getLanguage().equals("zh") || l.getLanguage().equals("en"); }
+
+    void speak(String text, Locale locale, boolean male, Consumer<Boolean> done) {
+        int t = ++turn;
+        io.execute(() -> {
+            boolean ok = false;
+            try {
+                boolean zh = locale.getLanguage().equals("zh"), low = zh && male;
+                String name = zh ? "zh" : male ? "en-male" : "en-female";
+                OfflineTts v = voices.get(name);
+                if (v == null) voices.put(name, v = load(name));
+                GeneratedAudio a = v.generate(text, 0, low ? 1 / LOW : 1f);
+                ok = t != turn || play(a.getSamples(), Math.round(a.getSampleRate() * (low ? LOW : 1f)), t);
+            } catch (Exception | UnsatisfiedLinkError e) { Log.w("fanyi", "voice", e); }
+            if (t == turn) done.accept(ok);
+        });
+    }
+
+    private OfflineTts load(String name) throws IOException {
+        String espeak = espeak();
+        OfflineTtsModelConfig m = new OfflineTtsModelConfig();
+        m.setNumThreads(Cpu.THREADS);
+        OfflineTtsConfig c = new OfflineTtsConfig();
+        if (name.equals("zh")) {
+            OfflineTtsMatchaModelConfig z = new OfflineTtsMatchaModelConfig();
+            z.setAcousticModel("zh.onnx");
+            z.setVocoder("vocos.onnx");
+            z.setLexicon("zh-lexicon.txt");
+            z.setTokens("zh-tokens.txt");
+            z.setDataDir(espeak);
+            m.setMatcha(z);
+            c.setRuleFsts("phone-zh.fst,date-zh.fst,number-zh.fst");
+        } else {
+            OfflineTtsVitsModelConfig e = new OfflineTtsVitsModelConfig();
+            e.setModel(name + ".onnx");
+            e.setTokens(name + "-tokens.txt");
+            e.setDataDir(espeak);
+            m.setVits(e);
+        }
+        c.setModel(m);
+        return new OfflineTts(ctx.getAssets(), c);
+    }
+
+    /** 发音数据必须是真实文件，第一次用时解压。 */
+    private String espeak() throws IOException {
+        File dir = new File(ctx.getFilesDir(), "espeak-ng-data"), ok = new File(dir, ".ok");
+        if (ok.exists()) return dir.getPath();
+        String root = ctx.getFilesDir().getCanonicalPath() + File.separator;
+        try (ZipInputStream z = new ZipInputStream(ctx.getAssets().open("espeak.zip"))) {
+            byte[] b = new byte[1 << 16];
+            for (ZipEntry e; (e = z.getNextEntry()) != null; ) {
+                File f = new File(ctx.getFilesDir(), e.getName());
+                if (!f.getCanonicalPath().startsWith(root)) throw new IOException(e.getName());
+                if (e.isDirectory()) { f.mkdirs(); continue; }
+                f.getParentFile().mkdirs();
+                try (FileOutputStream o = new FileOutputStream(f)) { for (int n; (n = z.read(b)) > 0; ) o.write(b, 0, n); }
+            }
+        }
+        ok.createNewFile();
+        return dir.getPath();
+    }
+
+    /** 播放完才返回；中途被停止也算正常。 */
+    private boolean play(float[] x, int rate, int t) throws InterruptedException {
+        AudioTrack a = new AudioTrack.Builder()
+            .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+            .setAudioFormat(new AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_FLOAT).setSampleRate(rate).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+            .setBufferSizeInBytes(Math.max(rate / 4 * 4, AudioTrack.getMinBufferSize(rate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_FLOAT))).build();
+        try {
+            a.play();
+            for (int i = 0; i < x.length && t == turn; ) {
+                int n = a.write(x, i, Math.min(rate / 10, x.length - i), AudioTrack.WRITE_BLOCKING);
+                if (n <= 0) return false;
+                i += n;
+            }
+            if (t == turn) a.stop(); // 把缓冲里剩下的播完
+            for (int i = 0; i < 40 && t == turn && a.getPlaybackHeadPosition() < x.length; i++) Thread.sleep(25);
+            return true;
+        } finally { a.release(); }
+    }
+
+    void stop() { turn++; }
+    void close() { stop(); io.execute(() -> { for (OfflineTts v : voices.values()) v.release(); voices.clear(); }); io.shutdown(); }
+}

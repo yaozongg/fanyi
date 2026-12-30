@@ -7,22 +7,30 @@ android {
         applicationId = 'com.fanyi.app'
         minSdk = 29
         targetSdk = 35
-        versionCode = 9
-        versionName = '1.8'
+        versionCode = 10
+        versionName = '1.9'
         ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
     }
-    sourceSets { main { assets.srcDir '../shared' } }
+    sourceSets { main { assets.srcDir '../shared' }; std { java.srcDir 'src/google/java' }; indo { java.srcDir 'src/google/java' } }
+    packaging { jniLibs { useLegacyPackaging = true } } // 国内版的翻译引擎要解压出来才能运行
     // 自用安装包，用本机调试证书签名
     buildTypes { release { signingConfig = signingConfigs.debug } }
     // std：中英；indo：中英印尼，默认与印尼语互译，可与 std 同时安装
     flavorDimensions += 'edition'
     productFlavors {
-        std { dimension 'edition'; buildConfigField 'boolean', 'INDONESIAN', 'false' }
-        indo { dimension 'edition'; applicationIdSuffix '.indo'; buildConfigField 'boolean', 'INDONESIAN', 'true' }
+        std { dimension 'edition'; buildConfigField 'boolean', 'INDONESIAN', 'false'; buildConfigField 'boolean', 'CHINA', 'false' }
+        indo { dimension 'edition'; applicationIdSuffix '.indo'; buildConfigField 'boolean', 'INDONESIAN', 'true'; buildConfigField 'boolean', 'CHINA', 'false' }
+        // cn：国内版，完全不用谷歌；先运行 app/cn-fetch.sh
+        cn { dimension 'edition'; applicationIdSuffix '.cn'; buildConfigField 'boolean', 'INDONESIAN', 'false'; buildConfigField 'boolean', 'CHINA', 'true' }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
-dependencies { implementation 'com.google.mlkit:translate:17.0.3' }
+dependencies {
+    stdImplementation 'com.google.mlkit:translate:17.0.3'
+    indoImplementation 'com.google.mlkit:translate:17.0.3'
+    cnImplementation files('libs/sherpa-onnx.jar')
+    cnImplementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+}

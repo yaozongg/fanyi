@@ -58,6 +58,15 @@ final class Session {
 
     private void notice(String text) { main.post(() -> view.message(text)); }
 
+    boolean needsModel() { return !cfg.cloud && offline.missing(); }
+
+    void downloadModel() { abort(); offline.download(this::notice, () -> {}); }
+
+    void shown() { offline.wake(); }
+
+    /** 离开 app：马上放开麦克风。 */
+    void hidden() { abort(); offline.rest(); }
+
     boolean isOn() { return on; }
 
     void start() {
@@ -107,7 +116,7 @@ final class Session {
         if (cfg.cloud) { listenCloud(t); return; }
         if (!listener.available()) { fail("手机没有语音识别服务。请安装 Google 应用，或在设置里开启云端"); return; }
         if (cfg.direction == Config.AUTO && !listener.canReplay()) manual("这台手机不能自动判断语言，已切换为手动");
-        if (cfg.direction == Config.AUTO) { listenBoth(t); return; }
+        if (cfg.direction == Config.AUTO || Listener.RECORDS) { listenBoth(t); return; }
         listener.start(cfg.direction == Config.TO_ZH ? fo : zh, null, false, new Hear(t) {
             @Override public void result(String text, float c, int error) {
                 if (t != turn) return;
@@ -142,6 +151,13 @@ final class Session {
         gotText = true;
         set(Phase.WORKING);
         int t = turn;
+        if (Listener.RECORDS) {
+            listener.detect(pcm, (text, lang) -> {
+                if (BuildConfig.DEBUG) Log.i("fanyi", "HEAR " + lang + " " + text);
+                if (t == turn) heard(text, lang.isEmpty() ? cfg.foreignTag() : lang);
+            });
+            return;
+        }
         String zhTag = cfg.zhRecognizeTag(), foTag = cfg.foreignTag();
         replay(pcm, zhTag, t, 0, (zh, zc) -> {
             if (BuildConfig.DEBUG) Log.i("fanyi", "HEAR zh " + zc + " " + zh);

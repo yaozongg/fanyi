@@ -35,6 +35,13 @@ final class Bi {
             "请在弹窗里点下载（已经装好的会直接跳过）", "Tap Download in the pop-up (installed packs are skipped)",
             "语音识别包没有下载成功，请检查网络后再按一次", "Download failed. Check the network and tap again.",
             "缺少语音识别包，请在系统设置的“语音”里下载这种语言", "Speech pack missing. Download it in system voice settings.",
+            "第一次使用要下载翻译模型，约 1.3 GB，建议连 Wi-Fi。下载后不联网也能翻译。常用句现在就能用。", "The translation model (about 1.3 GB) is needed once. Wi-Fi recommended. Works offline afterwards. Common phrases already work.",
+            "下载翻译模型", "Download translation model", "以后再说", "Later", "开始下载", "Download",
+            "正在下载翻译模型，只需一次", "Downloading translation model, only once", "正在检查文件", "Checking the file",
+            "翻译模型已就绪，可以说话了", "Translation model ready, go ahead", "翻译模型还没下载完", "The translation model is still downloading",
+            "还没有下载翻译模型，请到设置里下载", "Translation model missing. Download it in Settings.",
+            "手机空间不够，需要空出 1.6 GB", "Not enough storage. Free up 1.6 GB.", "下载的文件不完整，请重新下载", "The download is damaged, please try again",
+            "翻译模型下载失败，请检查网络后再试", "Download failed. Check the network and try again.",
             "更多语言", "More languages", "正在下载翻译包，只需一次", "Downloading translation pack, only once",
             "翻译包已就绪，可以说话了", "Translation pack ready, go ahead",
             "翻译包下载失败，首次使用请先联网", "Translation pack download failed. Connect to the internet for first use.",
@@ -54,7 +61,7 @@ final class Bi {
     }
 
     /** 错误信息里的“（代码）”不参与查找。 */
-    private static String plain(String zh) { return zh.replaceAll("（\\d+）", ""); }
+    private static String plain(String zh) { return zh.replaceAll("（\\d+%?）", ""); }
     static String en(String zh) { return EN.get(plain(zh)); }
     static String id(String zh) { return BiId.MAP.get(plain(zh)); }
 

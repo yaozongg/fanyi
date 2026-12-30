@@ -76,6 +76,12 @@ final class Offline {
                 }));
     }
 
+    // 国内版才需要自己管理模型，见 cn 目录
+    boolean missing() { return false; }
+    void download(Consumer<String> notice, Runnable done) {}
+    void wake() {}
+    void rest() {}
+
     void close() {
         if (toZh != null) toZh.close();
         if (toForeign != null) toForeign.close();

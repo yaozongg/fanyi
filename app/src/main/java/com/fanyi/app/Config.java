@@ -7,7 +7,7 @@ import android.icu.text.Transliterator;
 /** 用户选项，存在应用私有目录。 */
 final class Config {
     /** 名称, 语音识别代码, 翻译代码, Azure 女声, Azure 男声 */
-    static final String[][] FOREIGN = {
+    private static final String[][] ALL = {
         {"英语", "en-US", "en", "en-US-JennyNeural", "en-US-GuyNeural"},
         {"日语", "ja-JP", "ja", "ja-JP-NanamiNeural", "ja-JP-KeitaNeural"},
         {"韩语", "ko-KR", "ko", "ko-KR-SunHiNeural", "ko-KR-InJoonNeural"},
@@ -21,6 +21,8 @@ final class Config {
         {"越南语", "vi-VN", "vi", "vi-VN-HoaiMyNeural", "vi-VN-NamMinhNeural"},
         {"印尼语", "id-ID", "id", "id-ID-GadisNeural", "id-ID-ArdiNeural"},
     };
+    /** 国内版的识别引擎只会中、英、日、韩、粤。 */
+    static final String[][] FOREIGN = BuildConfig.CHINA ? new String[][]{ALL[0], ALL[1], ALL[2]} : ALL;
     /** 直接列出来的外语，也是配了常用句的外语。 */
     static boolean isMain(int i) { return FOREIGN[i][2].equals("en") || FOREIGN[i][2].equals("id"); }
     static final int TW = 0, CN = 1, YUE = 2, BEIJING = 3;

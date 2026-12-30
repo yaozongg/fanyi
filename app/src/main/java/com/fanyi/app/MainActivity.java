@@ -51,7 +51,7 @@ public class MainActivity extends Activity implements Session.View {
         session = new Session(this, cfg, this);
         configChanged();
         phase(Session.Phase.IDLE);
-        if (saved == null && !test(getIntent())) press();
+        if (saved == null && !test(getIntent())) { if (session.needsModel()) askModel(); else press(); }
     }
 
     @Override protected void onNewIntent(Intent i) {
@@ -90,7 +90,8 @@ public class MainActivity extends Activity implements Session.View {
         else if (r.length > 0) message("需要麦克风权限才能收音，请在系统设置里允许");
     }
 
-    @Override protected void onStop() { super.onStop(); session.abort(); }
+    @Override protected void onStart() { super.onStart(); session.shown(); }
+    @Override protected void onStop() { super.onStop(); session.hidden(); }
     @Override protected void onDestroy() { session.close(); super.onDestroy(); }
 
     // ---- 界面 ----
@@ -205,7 +206,7 @@ public class MainActivity extends Activity implements Session.View {
         mic.setColorFilter(getColor(R.color.onAccent));
         mic.setBackground(shape(live ? R.color.live : R.color.accent, 48));
         mic.setContentDescription(live ? "停止收音" : "开始收音");
-        if (live) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (live || BuildConfig.CHINA && session != null && session.needsModel()) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         showStatus();
     }
@@ -297,6 +298,15 @@ public class MainActivity extends Activity implements Session.View {
         }).show();
     }
 
+    /** 国内版第一次使用：先说明要下载多大，同意了才下。 */
+    private void askModel() {
+        TextView t = text(15, R.color.ink);
+        t.setText(Bi.of("第一次使用要下载翻译模型，约 1.3 GB，建议连 Wi-Fi。下载后不联网也能翻译。常用句现在就能用。"));
+        t.setPadding(dp(24), dp(8), dp(24), 0);
+        new AlertDialog.Builder(this).setCustomTitle(title("下载翻译模型")).setView(t).setNegativeButton(Bi.of("以后再说"), null)
+            .setPositiveButton(Bi.of("开始下载"), (d, w) -> session.downloadModel()).show();
+    }
+
     private void settings() {
         session.abort();
         LinearLayout box = new LinearLayout(this);
@@ -313,8 +323,8 @@ public class MainActivity extends Activity implements Session.View {
         });
         box.addView(b);
         Button packs = new Button(this);
-        packs.setText(Bi.of("下载离线语音包"));
-        box.addView(packs);
+        packs.setText(Bi.of(BuildConfig.CHINA ? "下载翻译模型" : "下载离线语音包"));
+        if (!BuildConfig.CHINA || session.needsModel()) box.addView(packs);
         Switch cloud = new Switch(this);
         cloud.setText(Bi.of("使用云端（微软 Azure）"));
         cloud.setTextSize(16);
@@ -330,7 +340,7 @@ public class MainActivity extends Activity implements Session.View {
         ScrollView s = new ScrollView(this);
         s.addView(box);
         AlertDialog[] dialog = {null};
-        packs.setOnClickListener(v -> { dialog[0].dismiss(); session.downloadSpeech(); });
+        packs.setOnClickListener(v -> { dialog[0].dismiss(); if (BuildConfig.CHINA) askModel(); else session.downloadSpeech(); });
         dialog[0] = new AlertDialog.Builder(this).setCustomTitle(title("设置")).setView(s).setNegativeButton(Bi.of("取消"), null)
             .setPositiveButton(Bi.of("保存"), (d, w) -> {
                 cfg.key = key.getText().toString().trim();
