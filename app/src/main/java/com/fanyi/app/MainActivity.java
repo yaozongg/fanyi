@@ -117,7 +117,7 @@ public class MainActivity extends Activity implements Session.View {
         t.setGravity(Gravity.CENTER);
         t.setBackground(shape(R.color.chip, 24));
         t.setOnClickListener(v -> tap.run());
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(BuildConfig.INDONESIAN ? 68 : 56), 1);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(Config.SHOW_ID ? 68 : 56), 1);
         p.setMargins(dp(4), 0, dp(4), 0);
         row.addView(t, p);
         return t;
@@ -183,7 +183,7 @@ public class MainActivity extends Activity implements Session.View {
         root.addView(mic, m);
         status = text(15, R.color.dim);
         status.setGravity(Gravity.CENTER);
-        status.setMinLines(BuildConfig.INDONESIAN ? 3 : 2);
+        status.setMinLines(Config.SHOW_ID ? 3 : 2);
         status.setPadding(0, dp(14), 0, 0);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         root.addView(status);
@@ -275,7 +275,7 @@ public class MainActivity extends Activity implements Session.View {
     private void chooseForeign() {
         List<Integer> main = new ArrayList<>(), more = new ArrayList<>();
         for (int i = 0; i < Config.FOREIGN.length; i++) (Config.isMain(i) || i == cfg.foreign ? main : more).add(i);
-        pickForeign("外语", main, more);
+        pickForeign("外语", main, more.isEmpty() ? null : more);
     }
 
     private void pickForeign(String title, List<Integer> list, List<Integer> more) {

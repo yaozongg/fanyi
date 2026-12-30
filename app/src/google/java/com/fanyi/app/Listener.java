@@ -35,7 +35,8 @@ final class Listener implements RecognitionListener {
 
     /** 国内版总是先录音再识别，见 cn 目录。 */
     static final boolean RECORDS = false;
-    void detect(byte[] pcm, Detected d) { throw new UnsupportedOperationException(); }
+    void prepare(String foreign) {}
+    void detect(byte[] pcm, String foreign, Detected d) { throw new UnsupportedOperationException(); }
 
     static final String SPEECH = "com.google.android.tts", GOOGLE = "com.google.android.googlequicksearchbox";
 

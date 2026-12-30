@@ -10,3 +10,5 @@ ios/build-tests/
 app/src/cn/assets/
 app/src/cn/jniLibs/
 app/libs/
+app/src/cnstd/assets/
+app/src/cnid/assets/

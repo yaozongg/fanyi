@@ -75,7 +75,7 @@ final class Offline {
         String from = toChinese ? code : "zh", hit = phrases.find(text, from, toChinese ? "zh" : code);
         if (hit != null) { r.on(hit, null); return; }
         if (missing()) { r.on(null, downloading ? "翻译模型还没下载完" : "还没有下载翻译模型，请到设置里下载"); return; }
-        String to = toChinese ? "中文" : code.equals("ja") ? "日语" : code.equals("ko") ? "韩语" : "英语";
+        String to = toChinese ? "中文" : code.equals("ja") ? "日语" : code.equals("ko") ? "韩语" : code.equals("id") ? "印尼语" : "英语";
         io.execute(() -> {
             String out = null;
             for (int i = 0; i < 2 && out == null && !closed; i++) {
@@ -124,7 +124,7 @@ final class Offline {
         b.directory(ctx.getCacheDir()).redirectErrorStream(true).redirectOutput(new File(ctx.getCacheDir(), "engine.log"));
         long t = System.currentTimeMillis();
         server = b.start();
-        while (server != null && server.isAlive() && System.currentTimeMillis() - t < 90_000) {
+        while (server != null && server.isAlive() && System.currentTimeMillis() - t < 180_000) {
             HttpURLConnection h = open("/health", 2000);
             try { if (h.getResponseCode() == 200) { Log.i("fanyi", "engine ready " + (System.currentTimeMillis() - t) + "ms"); return; } }
             catch (IOException ignored) { }

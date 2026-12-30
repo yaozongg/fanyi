@@ -7,10 +7,12 @@ import android.media.AudioTrack;
 import android.util.Log;
 
 import com.k2fsa.sherpa.onnx.GeneratedAudio;
+import com.k2fsa.sherpa.onnx.GenerationConfig;
 import com.k2fsa.sherpa.onnx.OfflineTts;
 import com.k2fsa.sherpa.onnx.OfflineTtsConfig;
 import com.k2fsa.sherpa.onnx.OfflineTtsMatchaModelConfig;
 import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig;
+import com.k2fsa.sherpa.onnx.OfflineTtsSupertonicModelConfig;
 import com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig;
 
 import java.io.File;
@@ -25,7 +27,7 @@ import java.util.function.Consumer;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
-/** 自带人声：中文 Matcha（女声，男声用降调代替），英文 Piper（男女各一）。 */
+/** 自带人声：中文 Matcha（女声，男声用降调代替），英文 Piper（男女各一）。国内印尼版的英文和印尼文改用 Supertonic。 */
 final class BuiltIn {
     private static final float LOW = 0.8f; // 中文男声：放慢采样率降调，同时加快语速抵消
 
@@ -36,7 +38,10 @@ final class BuiltIn {
 
     BuiltIn(Context c) { ctx = c; }
 
-    static boolean speaks(Locale l) { return l.getLanguage().equals("zh") || l.getLanguage().equals("en"); }
+    static boolean speaks(Locale l) { return l.getLanguage().equals("zh") || l.getLanguage().equals("en") || better(l); }
+
+    /** 自带的比手机的好：Supertonic 自然，而且男声女声都是真人声。 */
+    static boolean better(Locale l) { return BuildConfig.CHINA_ID && !l.getLanguage().equals("zh"); }
 
     void speak(String text, Locale locale, boolean male, Consumer<Boolean> done) {
         int t = ++turn;
@@ -44,17 +49,42 @@ final class BuiltIn {
             boolean ok = false;
             try {
                 boolean zh = locale.getLanguage().equals("zh"), low = zh && male;
-                String name = zh ? "zh" : male ? "en-male" : "en-female";
+                String name = zh ? "zh" : BuildConfig.CHINA_ID ? "st" : male ? "en-male" : "en-female";
                 OfflineTts v = voices.get(name);
                 if (v == null) voices.put(name, v = load(name));
-                GeneratedAudio a = v.generate(text, 0, low ? 1 / LOW : 1f);
+                GeneratedAudio a;
+                if (name.equals("st")) {
+                    GenerationConfig g = new GenerationConfig();
+                    g.setSid(male ? 5 : 0);
+                    g.setNumSteps(5);
+                    g.setExtra(Map.of("lang", locale.toLanguageTag().substring(0, 2)));
+                    a = v.generateWithConfig(text, g);
+                } else a = v.generate(text, 0, low ? 1 / LOW : 1f);
                 ok = t != turn || play(a.getSamples(), Math.round(a.getSampleRate() * (low ? LOW : 1f)), t);
             } catch (Exception | UnsatisfiedLinkError e) { Log.w("fanyi", "voice", e); }
             if (t == turn) done.accept(ok);
         });
     }
 
+    private OfflineTts loadSupertonic() {
+        OfflineTtsSupertonicModelConfig s = new OfflineTtsSupertonicModelConfig();
+        s.setDurationPredictor("st-duration_predictor.onnx");
+        s.setTextEncoder("st-text_encoder.onnx");
+        s.setVectorEstimator("st-vector_estimator.onnx");
+        s.setVocoder("st-vocoder.onnx");
+        s.setTtsJson("st-tts.json");
+        s.setUnicodeIndexer("st-indexer.bin");
+        s.setVoiceStyle("st-voice.bin");
+        OfflineTtsModelConfig m = new OfflineTtsModelConfig();
+        m.setSupertonic(s);
+        m.setNumThreads(Cpu.THREADS);
+        OfflineTtsConfig c = new OfflineTtsConfig();
+        c.setModel(m);
+        return new OfflineTts(ctx.getAssets(), c);
+    }
+
     private OfflineTts load(String name) throws IOException {
+        if (name.equals("st")) return loadSupertonic();
         String espeak = espeak();
         OfflineTtsModelConfig m = new OfflineTtsModelConfig();
         m.setNumThreads(Cpu.THREADS);

@@ -67,7 +67,7 @@ final class Bi {
 
     /** 中文下面的说明：英文，印尼版再加一行印尼文。 */
     static String sub(String zh) { return join(en(zh), id(zh), "\n"); }
-    static String join(String en, String id, String gap) { return BuildConfig.INDONESIAN && id != null ? en + gap + id : en; }
+    static String join(String en, String id, String gap) { return Config.SHOW_ID && id != null ? en + gap + id : en; }
 
     static CharSequence of(String zh) { return of(zh, sub(zh), 0.72f); }
 

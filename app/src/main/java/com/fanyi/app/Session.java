@@ -54,7 +54,11 @@ final class Session {
     }
 
     /** 选项改变后调用。 */
-    void prepare() { if (!cfg.cloud) offline.use(cfg.foreignCode(), this::notice); }
+    void prepare() {
+        if (cfg.cloud) return;
+        listener.prepare(cfg.foreignCode());
+        offline.use(cfg.foreignCode(), this::notice);
+    }
 
     private void notice(String text) { main.post(() -> view.message(text)); }
 
@@ -152,7 +156,7 @@ final class Session {
         set(Phase.WORKING);
         int t = turn;
         if (Listener.RECORDS) {
-            listener.detect(pcm, (text, lang) -> {
+            listener.detect(pcm, cfg.foreignCode(), (text, lang) -> {
                 if (BuildConfig.DEBUG) Log.i("fanyi", "HEAR " + lang + " " + text);
                 if (t == turn) heard(text, lang.isEmpty() ? cfg.foreignTag() : lang);
             });

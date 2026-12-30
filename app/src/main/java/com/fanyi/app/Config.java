@@ -21,10 +21,13 @@ final class Config {
         {"越南语", "vi-VN", "vi", "vi-VN-HoaiMyNeural", "vi-VN-NamMinhNeural"},
         {"印尼语", "id-ID", "id", "id-ID-GadisNeural", "id-ID-ArdiNeural"},
     };
-    /** 国内版的识别引擎只会中、英、日、韩、粤。 */
-    static final String[][] FOREIGN = BuildConfig.CHINA ? new String[][]{ALL[0], ALL[1], ALL[2]} : ALL;
+    /** 国内版的识别引擎只会中、英、日、韩、粤；国内印尼版另加了印尼语引擎。 */
+    static final String[][] FOREIGN = !BuildConfig.CHINA ? ALL
+        : BuildConfig.CHINA_ID ? new String[][]{ALL[0], ALL[ALL.length - 1]} : new String[][]{ALL[0], ALL[1], ALL[2]};
     /** 直接列出来的外语，也是配了常用句的外语。 */
     static boolean isMain(int i) { return FOREIGN[i][2].equals("en") || FOREIGN[i][2].equals("id"); }
+    /** 界面多一行印尼文。 */
+    static final boolean SHOW_ID = BuildConfig.INDONESIAN || BuildConfig.CHINA_ID;
     static final int TW = 0, CN = 1, YUE = 2, BEIJING = 3;
     static final String[] CHINESE = {"台湾腔", "普通话", "粤语", "北京话"};
     static final String[] ZH_TAG = {"zh-TW", "zh-CN", "zh-HK", "zh-CN"};

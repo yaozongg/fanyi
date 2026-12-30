@@ -65,7 +65,7 @@ final class Speaker {
 
     private void speakNow(String text, Locale locale, boolean male) {
         String key = String.valueOf(++seq);
-        if (state != 1 || tts.setLanguage(locale) < TextToSpeech.LANG_AVAILABLE) {
+        if (BuiltIn.better(locale) || state != 1 || tts.setLanguage(locale) < TextToSpeech.LANG_AVAILABLE) {
             if (BuiltIn.speaks(locale)) {
                 if (BuildConfig.DEBUG) Log.i("fanyi", "VOICE built-in " + locale);
                 builtIn.speak(text, locale, male, ok -> end(key, ok ? null : "朗读失败"));
