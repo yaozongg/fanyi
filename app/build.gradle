@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' }
+android {
+    namespace = 'com.fanyi.app'
+    compileSdk = 36
+    buildFeatures { buildConfig = true }
+    defaultConfig {
+        applicationId = 'com.fanyi.app'
+        minSdk = 29
+        targetSdk = 35
+        versionCode = 3
+        versionName = '1.2'
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+    }
+    // 自用安装包，用本机调试证书签名
+    buildTypes { release { signingConfig = signingConfigs.debug } }
+    // std：中英；indo：中英印尼，默认与印尼语互译，可与 std 同时安装
+    flavorDimensions += 'edition'
+    productFlavors {
+        std { dimension 'edition'; buildConfigField 'boolean', 'INDONESIAN', 'false' }
+        indo { dimension 'edition'; applicationIdSuffix '.indo'; buildConfigField 'boolean', 'INDONESIAN', 'true' }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+dependencies { implementation 'com.google.mlkit:translate:17.0.3' }

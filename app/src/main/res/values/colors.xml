@@ -1,0 +1,4 @@
+<resources>
+    <color name="bg">#F6F5F1</color><color name="ink">#1B1C1A</color><color name="dim">#6C6E69</color>
+    <color name="chip">#E7E5DE</color><color name="accent">#0B6B57</color><color name="onAccent">#FFFFFF</color><color name="live">#C8371F</color>
+</resources>

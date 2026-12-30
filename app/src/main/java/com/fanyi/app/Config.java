@@ -1,0 +1,84 @@
+package com.fanyi.app;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.icu.text.Transliterator;
+
+/** 用户选项，存在应用私有目录。 */
+final class Config {
+    /** 名称, 语音识别代码, 翻译代码, Azure 女声, Azure 男声 */
+    static final String[][] FOREIGN = {
+        {"英语", "en-US", "en", "en-US-JennyNeural", "en-US-GuyNeural"},
+        {"日语", "ja-JP", "ja", "ja-JP-NanamiNeural", "ja-JP-KeitaNeural"},
+        {"韩语", "ko-KR", "ko", "ko-KR-SunHiNeural", "ko-KR-InJoonNeural"},
+        {"法语", "fr-FR", "fr", "fr-FR-DeniseNeural", "fr-FR-HenriNeural"},
+        {"德语", "de-DE", "de", "de-DE-KatjaNeural", "de-DE-ConradNeural"},
+        {"西班牙语", "es-ES", "es", "es-ES-ElviraNeural", "es-ES-AlvaroNeural"},
+        {"葡萄牙语", "pt-BR", "pt", "pt-BR-FranciscaNeural", "pt-BR-AntonioNeural"},
+        {"意大利语", "it-IT", "it", "it-IT-ElsaNeural", "it-IT-DiegoNeural"},
+        {"俄语", "ru-RU", "ru", "ru-RU-SvetlanaNeural", "ru-RU-DmitryNeural"},
+        {"泰语", "th-TH", "th", "th-TH-PremwadeeNeural", "th-TH-NiwatNeural"},
+        {"越南语", "vi-VN", "vi", "vi-VN-HoaiMyNeural", "vi-VN-NamMinhNeural"},
+        {"印尼语", "id-ID", "id", "id-ID-GadisNeural", "id-ID-ArdiNeural"},
+    };
+    static final int TW = 0, CN = 1, YUE = 2;
+    static final String[] CHINESE = {"台湾腔", "普通话", "粤语"};
+    static final String[] ZH_TAG = {"zh-TW", "zh-CN", "zh-HK"};
+    static final String[][] ZH_AZURE = {
+        {"zh-TW-HsiaoChenNeural", "zh-TW-YunJheNeural"},
+        {"zh-CN-XiaoxiaoNeural", "zh-CN-YunxiNeural"},
+        {"zh-HK-HiuGaaiNeural", "zh-HK-WanLungNeural"},
+    };
+    static final int AUTO = 0, TO_ZH = 1, TO_FOREIGN = 2;
+
+    private final SharedPreferences p;
+    int foreign, chinese, direction;
+    boolean male, cloud;
+    String key, region;
+
+    Config(Context c) {
+        p = c.getSharedPreferences("config", Context.MODE_PRIVATE);
+        foreign = Math.min(p.getInt("foreign", BuildConfig.INDONESIAN ? 11 : 0), FOREIGN.length - 1);
+        chinese = p.getInt("chinese", TW);
+        direction = p.getInt("direction", AUTO);
+        male = p.getBoolean("male", false);
+        cloud = p.getBoolean("cloud", false);
+        key = p.getString("key", "");
+        region = p.getString("region", "");
+    }
+
+    void save() {
+        p.edit().putInt("foreign", foreign).putInt("chinese", chinese).putInt("direction", direction)
+            .putBoolean("male", male).putBoolean("cloud", cloud)
+            .putString("key", key).putString("region", region).apply();
+    }
+
+    String foreignName() { return FOREIGN[foreign][0]; }
+    String foreignTag() { return FOREIGN[foreign][1]; }
+    String foreignCode() { return FOREIGN[foreign][2]; }
+    /** 台湾腔只影响读音；普通话识别统一用 cmn-Hans-CN。 */
+    String zhRecognizeTag() { return chinese == YUE ? "yue-Hant-HK" : "cmn-Hans-CN"; }
+    String azureVoice(boolean toChinese) {
+        return toChinese ? ZH_AZURE[chinese][male ? 1 : 0] : FOREIGN[foreign][male ? 4 : 3];
+    }
+
+    static boolean isChineseTag(String tag) {
+        String t = tag.toLowerCase();
+        return t.startsWith("zh") || t.startsWith("cmn") || t.startsWith("yue");
+    }
+
+    /** 没有语种标签时按文字判断：有汉字且没有假名、谚文就是中文。 */
+    static boolean looksChinese(String s) {
+        boolean han = false;
+        for (int i = 0; i < s.length(); i++) {
+            Character.UnicodeScript u = Character.UnicodeScript.of(s.charAt(i));
+            if (u == Character.UnicodeScript.HIRAGANA || u == Character.UnicodeScript.KATAKANA
+                || u == Character.UnicodeScript.HANGUL) return false;
+            han |= u == Character.UnicodeScript.HAN;
+        }
+        return han;
+    }
+
+    static String simplified(String s) { return Transliterator.getInstance("Hant-Hans").transliterate(s); }
+    static String traditional(String s) { return Transliterator.getInstance("Hans-Hant").transliterate(s); }
+}
