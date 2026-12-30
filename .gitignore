@@ -2,3 +2,8 @@
 build/
 local.properties
 *.apk
+*.ipa
+ios/vendor/
+ios/build-tests/
+*.m4a
+.DS_Store

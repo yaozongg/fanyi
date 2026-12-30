@@ -1,0 +1,128 @@
+# 常用句对照：中文 | 英文 | 印尼文。同一栏里用 / 隔开的说法都能听懂，输出用第一个。
+# 离线翻译引擎不擅长短句，这里收的是最常说、又最怕译错的。标点、大小写、开头的“请问”不影响匹配。
+你好 / 哈喽 / 嗨 | Hello / Hi | Halo / Hai
+你好吗？/ 最近好吗 | How are you? / How are you doing | Apa kabar?
+谢谢 / 谢谢你 / 多谢 / 非常感谢 | Thank you / Thanks / Thank you very much / Thank you so much / Thanks a lot | Terima kasih / Makasih / Terima kasih banyak
+别客气 / 不客气 / 不用谢 | You're welcome! / You're welcome / You are welcome / My pleasure | Sama-sama ya / Sama-sama
+不好意思啊 / 对不起 / 抱歉 / 不好意思 | Oh, sorry about that / I'm sorry / Sorry / I am sorry / So sorry | Maaf ya / Maaf / Mohon maaf
+不好意思，打扰一下 / 打扰一下 / 劳驾 | Excuse me / Pardon me | Permisi, Kak / Permisi
+没事，没关系 / 没关系 / 没事 / 没事的 | No worries, it's okay / It's okay / That's okay / It's ok / That's all right / Never mind | Nggak apa-apa kok / Tidak apa-apa / Nggak apa-apa / Gak apa-apa
+没问题 / 可以的 | Sure, no problem / No problem / Sure / Of course | Bisa, nggak masalah / Tidak masalah / Bisa
+好啊 / 好的 / 好 / 行 | Okay, sounds good / Okay / OK / All right / Alright | Oke, siap / Baik / Oke / Ya sudah
+拜拜，慢走啊 / 再见 / 拜拜 | Bye, take care / Goodbye / Bye / Bye bye | Dadah, hati-hati ya / Sampai jumpa / Selamat tinggal / Dadah
+明天见啊 / 明天见 | See you tomorrow | Sampai besok ya / Sampai jumpa besok / Sampai besok
+早上好 / 早安 / 早 | Good morning | Selamat pagi / Pagi
+下午好 | Good afternoon | Selamat siang / Selamat sore
+晚上好 | Good evening | Selamat malam
+晚安 | Good night | Selamat tidur
+很高兴认识你啊 / 很高兴认识你 | Nice to meet you / Pleased to meet you | Senang kenalan sama kamu / Senang bertemu dengan Anda / Senang berkenalan dengan Anda
+怎么称呼你呀？ / 你叫什么名字？ / 你叫什么 / 怎么称呼 | What's your name? / What is your name / May I have your name | Namanya siapa? / Siapa nama Anda? / Siapa namamu / Namanya siapa
+你是哪儿人呀？ / 你是哪里人？ / 你从哪里来 / 你来自哪里 | Where are you from? | Asalnya dari mana? / Anda dari mana? / Kamu dari mana / Dari mana
+路上小心啊 / 祝你一路平安 / 一路平安 / 一路顺风 | Have a safe trip / Safe travels | Hati-hati di jalan ya / Hati-hati di jalan / Selamat jalan
+祝你今天开开心心的 / 祝你今天愉快 / 祝你愉快 | Have a great day / Have a nice day / Have a good day | Semoga harinya menyenangkan ya / Semoga harimu menyenangkan
+稍等一下啊 / 等一下 / 稍等 / 等等 / 请稍等 / 等一会儿 / 稍等一下 | Just a second / Just a moment / One moment / Wait a moment / Just a minute / Hold on | Sebentar ya / Tunggu sebentar / Sebentar
+在这儿等一下就好 / 请在这里等 / 在这里等我 | Just wait here, please / Please wait here / Wait here | Tunggu di sini dulu ya / Tolong tunggu di sini / Tunggu di sini
+不好意思，我没听懂 / 我听不懂 / 听不懂 / 我不明白 / 我没听懂 | Sorry, I didn't get that / I don't understand / I do not understand | Maaf, saya kurang paham / Saya tidak mengerti / Tidak mengerti / Saya tidak paham
+不好意思，能再说一遍吗？ / 请再说一遍 / 再说一遍 / 你说什么 / 请再说一次 / 再说一次 | Sorry, could you say that again? / Could you say that again? / Say that again / Can you repeat that / Could you repeat that / Pardon | Maaf, bisa diulang lagi? / Bisa diulangi? / Tolong ulangi / Bisa ulangi lagi
+能说慢一点吗？ / 请说慢一点 / 说慢一点 / 慢一点说 / 你说慢一点 | Could you slow down a little? / Please speak more slowly / Speak slowly please / Can you speak slower / Could you speak more slowly | Bisa pelan-pelan sedikit? / Tolong bicara lebih pelan / Pelan-pelan / Bisa bicara pelan-pelan
+你会说中文吗？/ 会说中文吗 | Do you speak Chinese? / Can you speak Chinese | Bisa bahasa Mandarin? / Apakah Anda bisa bahasa Mandarin
+你会说英语吗？/ 会说英语吗 / 你会讲英文吗 | Do you speak English? / Can you speak English | Bisa bahasa Inggris? / Apakah Anda bisa bahasa Inggris
+需要帮忙吗？ / 有什么可以帮您？ / 需要帮忙吗 / 需要帮助吗 / 要帮忙吗 | Can I help you? / May I help you / How can I help you / How may I help you | Ada yang bisa dibantu? / Ada yang bisa saya bantu? / Bisa saya bantu
+请问洗手间在哪儿？ / 洗手间在哪里？ / 厕所在哪里 / 卫生间在哪里 / 洗手间在哪 / 厕所在哪 / 洗手间怎么走 / 厕所怎么走 | Where's the restroom? / Where is the restroom? / Where is the bathroom / Where is the toilet / Where's the restroom / Where's the bathroom / Where's the toilet / Where is the washroom | Toiletnya di mana ya? / Di mana toilet? / Toilet di mana / Toiletnya di mana / Di mana kamar kecil / Kamar kecil di mana
+请问地铁站怎么走？ / 地铁站怎么走？ / 地铁站在哪里 / 怎么去地铁站 / 去地铁站怎么走 | How do I get to the subway station? / Where is the subway station / Where is the metro station | Ke stasiun MRT lewat mana ya? / Bagaimana cara ke stasiun MRT? / Di mana stasiun MRT / Stasiun MRT di mana
+请问火车站怎么走？ / 火车站怎么走？ / 火车站在哪里 / 怎么去火车站 / 去火车站怎么走 | How do I get to the train station? / Where is the train station | Ke stasiun kereta lewat mana ya? / Bagaimana cara ke stasiun kereta? / Di mana stasiun kereta / Stasiun kereta di mana
+请问最近的火车站在哪儿？ / 最近的火车站在哪里？ | Where's the nearest train station? / Where is the nearest train station? | Stasiun kereta terdekat di mana ya? / Di mana stasiun kereta terdekat?
+这附近有药店吗？ / 附近有药店吗？ / 附近有没有药店 / 哪里有药店 | Is there a pharmacy around here? / Is there a pharmacy nearby? | Di sekitar sini ada apotek? / Apakah ada apotek di dekat sini? / Ada apotek di dekat sini
+直走，然后左转就到了 / 直走，然后左转 / 直走左转 / 直走再左转 | Just go straight, then turn left / Go straight, then turn left / Go straight and turn left | Lurus aja, terus belok kiri / Lurus saja, lalu belok kiri / Lurus lalu belok kiri / Lurus terus belok kiri
+直走，然后右转就到了 / 直走，然后右转 / 直走右转 / 直走再右转 | Just go straight, then turn right / Go straight, then turn right / Go straight and turn right | Lurus aja, terus belok kanan / Lurus saja, lalu belok kanan / Lurus lalu belok kanan / Lurus terus belok kanan
+一直往前走就行 / 一直往前走 / 直走 / 往前走 | Just keep going straight / Go straight / Go straight ahead / Keep going straight | Lurus aja terus / Jalan lurus / Lurus saja / Lurus terus
+左转 / 往左拐 / 向左转 | Turn left | Belok kiri
+右转 / 往右拐 / 向右转 | Turn right | Belok kanan
+就在你右手边 / 在右边 / 在你的右边 / 右边 | It's right there on your right / It's on your right / It's on the right / On your right / On the right / On the right side | Di sebelah kanan ya / Di sebelah kanan / Sebelah kanan / Di kanan
+就在你左手边 / 在左边 / 在你的左边 / 左边 | It's right there on your left / It's on your left / It's on the left / On your left / On the left / On the left side | Di sebelah kiri ya / Di sebelah kiri / Sebelah kiri / Di kiri
+走路十分钟左右吧 / 走路大约十分钟 / 走路十分钟 / 步行十分钟 | It's about a ten-minute walk / It's about ten minutes on foot / It's about 10 minutes on foot / It's a 10-minute walk | Jalan kaki sekitar sepuluh menit / Sekitar sepuluh menit jalan kaki / Sekitar 10 menit jalan kaki / Jalan kaki sepuluh menit
+我迷路了 / 我走丢了 | I'm lost / I am lost | Saya tersesat
+我有点赶时间 / 我赶时间 / 我很赶 / 我很急 | I'm kind of in a hurry / I'm in a hurry / I am in a hurry | Saya lagi buru-buru / Saya sedang buru-buru / Saya buru-buru
+麻烦快一点啊 / 请快一点 / 快一点 / 麻烦快一点 | Could you hurry, please? / Please hurry / Hurry up please | Tolong agak cepat ya / Tolong cepat sedikit / Tolong cepat
+大概要多久？ / 要多久？ / 多久能到 / 多久到 / 还要多久 / 需要多长时间 / 要多长时间 / 要多久能到 | How long will it take? / How long does it take? / How long will it take / How long does it take to get there | Kira-kira berapa lama? / Berapa lama? / Berapa lama sampainya / Berapa lama lagi
+我去机场 / 我要去机场 / 去机场 / 请送我去机场 | I'm going to the airport / I need to go to the airport / To the airport please / Take me to the airport | Saya mau ke bandara / Ke bandara
+麻烦送我到这儿 / 请带我去这个地址 / 去这个地址 / 请送我到这个地址 / 我要去这个地址 | Could you take me here, please? / Please take me to this address / Take me to this address | Tolong antar ke alamat ini ya / Tolong antar saya ke alamat ini / Ke alamat ini
+停这儿就行，谢谢 / 请在这里停车 / 在这里停 / 停在这里 / 就停这里 / 请停这里 | You can stop right here, thanks / Please stop here / Stop here | Berhenti di sini aja ya / Tolong berhenti di sini / Berhenti di sini / Stop di sini
+下一班车几点？/ 下一班车是几点 / 下一班几点 / 下一班车什么时候来 | What time is the next bus? / When is the next bus | Jam berapa bus berikutnya? / Bus berikutnya jam berapa
+这个多少钱？ / 多少钱？ / 这个多少钱 / 这多少钱 / 多少钱一个 / 这个怎么卖 / 怎么卖 | How much is this? / How much is it / How much / How much does it cost / How much does this cost | Ini berapa ya? / Berapa harganya? / Berapa / Harganya berapa / Ini berapa / Berapa harga ini / Berapa ini
+有点太贵了吧 / 太贵了 / 好贵 / 有点贵 | That's a bit too expensive / That's too expensive / It's too expensive / Too expensive | Kemahalan nih / Terlalu mahal / Kemahalan / Mahal sekali
+能便宜点吗？ / 可以便宜一点吗？ / 便宜一点 / 便宜点吧 / 能便宜一点吗 / 能便宜点吗 / 可以便宜点吗 / 能不能便宜一点 / 可不可以便宜一点 / 可以打折吗 | Could you do a little better on the price? / Can you make it cheaper? / Can you give me a discount / Could you give me a discount / Is there any discount | Bisa kurang dikit nggak? / Boleh kurang? / Bisa kurang / Bisa lebih murah / Boleh kurang harganya / Bisa diskon
+就要这个吧 / 我要这个 / 我就要这个 / 给我这个 | I'll take this one / I want this one / I'll take it / I'll take this / I want this | Saya ambil yang ini ya / Saya mau yang ini / Saya ambil yang ini / Mau yang ini
+我先随便看看 / 我只是看看 / 我随便看看 / 随便看看 | I'm just looking, thanks / I'm just looking / Just looking / I'm just browsing | Lihat-lihat dulu ya / Saya cuma lihat-lihat / Lihat-lihat saja
+有大一号的吗？ / 有没有大一号的 / 有大一点的吗 | Do you have this in a bigger size? / Do you have a bigger size? / Do you have a larger size / Do you have this in a larger size | Ada yang lebih besar nggak? / Ada ukuran yang lebih besar? / Ada yang lebih besar
+有小一号的吗？ / 有没有小一号的 / 有小一点的吗 | Do you have this in a smaller size? / Do you have a smaller size? / Do you have this in a smaller size | Ada yang lebih kecil nggak? / Ada ukuran yang lebih kecil? / Ada yang lebih kecil
+您穿多大码？ / 您要多大尺码？ / 你要多大的 / 你要什么尺码 | What size are you? / What size do you need? / Which size do you need / What size are you | Ukurannya berapa? / Mau ukuran berapa? / Ukuran berapa
+能试一下吗？ / 我可以试穿吗？ / 可以试穿吗 / 能试一下吗 / 可以试一下吗 / 可以试试吗 | Can I try this on? / Can I try it on? / May I try it on / Can I try this on | Boleh dicoba? / Boleh saya coba? / Boleh dicoba / Bisa dicoba
+能刷卡吗？ / 可以刷卡吗？ / 能刷卡吗 / 可以用信用卡吗 / 这里可以刷卡吗 | Can I pay by card? / Do you take credit cards / Do you accept credit cards / Can I use a credit card | Bisa pakai kartu? / Bisa bayar pakai kartu? / Bisa pakai kartu / Bisa pakai kartu kredit
+现金还是刷卡？/ 付现金还是刷卡 / 现金还是卡 | Cash or card? / Cash or credit / Will that be cash or card | Tunai atau kartu? / Mau tunai atau kartu / Cash atau kartu
+要小票吗？ / 要收据吗？ / 需要收据吗 / 要小票吗 / 需要小票吗 | Would you like a receipt? / Do you need a receipt / Do you want a receipt | Mau pakai struk? / Perlu struk? / Mau pakai struk / Perlu kuitansi
+麻烦给我张小票 / 请给我收据 / 给我收据 / 我要收据 / 给我小票 | Could I get a receipt? / Can I have a receipt? / Receipt please / May I have a receipt | Boleh minta struknya? / Minta struknya / Boleh minta struk / Minta kuitansi
+这是找您的钱 / 找您的零钱 / 找你钱 | Here's your change / Here is your change | Ini kembaliannya
+不好意思，卖完了 / 卖完了 / 已经卖完了 / 没有了 / 售罄了 / 卖光了 | Sorry, we're all out / We're sold out / It's sold out / We are sold out / Sold out | Maaf, sudah habis / Sudah habis / Habis / Maaf sudah habis
+不好意思，我们关门了 / 我们关门了 / 已经关门了 / 打烊了 | Sorry, we're closed / We're closed / We are closed | Maaf, kami sudah tutup / Kami sudah tutup / Sudah tutup
+你们几点开门？ / 几点开门？ / 什么时候开门 | What time do you open? / When do you open | Bukanya jam berapa? / Jam berapa buka? / Buka jam berapa
+你们几点关门？ / 几点关门？ / 什么时候关门 | What time do you close? / When do you close | Tutupnya jam berapa? / Jam berapa tutup? / Tutup jam berapa
+请问几位？ / 几位？ / 请问几位 / 您几位 / 你们几个人 / 几个人 | How many people? / A table for how many / How many in your party / For how many people | Untuk berapa orang? / Berapa orang
+两位，谢谢 / 两位 / 两个人 / 我们两个人 / 我们两位 | Two of us, thanks / Two people / A table for two please / Table for two / Two of us | Berdua aja / Dua orang / Untuk dua orang
+有预订吗？/ 您有预订吗 / 你有预订吗 / 有没有预订 | Do you have a reservation? / Have you made a reservation | Sudah ada reservasi? / Apakah Anda punya reservasi / Sudah pesan tempat
+我订过位了 / 我有预订 / 我预订了 / 我已经预订了 / 我订了位 | I've got a reservation / I have a reservation / I made a reservation | Saya sudah reservasi / Saya punya reservasi
+麻烦看一下菜单 / 请给我菜单 / 给我菜单 / 看一下菜单 / 麻烦给我菜单 / 可以看菜单吗 | Could I see the menu? / Can I see the menu? / May I have the menu / Menu please / Can I have the menu | Boleh lihat menunya? / Minta menunya / Minta menu
+我想点单 / 我想点菜 / 我要点菜 / 点菜 / 我想点餐 / 我要点餐 / 可以点菜吗 | I'm ready to order / I'd like to order / I would like to order / Can I order / We're ready to order | Saya mau pesan ya / Saya mau pesan / Mau pesan / Saya ingin memesan
+您想来点什么？ / 您想点什么？ / 你要点什么 / 您要点什么 / 想吃什么 / 您要什么 | What can I get you? / What would you like? / What would you like to order / What can I get you / What can I get for you | Mau pesan apa? / Ingin pesan apa / Mau apa
+还要别的吗？/ 还需要别的吗 / 还要什么吗 / 还需要什么吗 | Anything else? / Would you like anything else / Is there anything else | Ada lagi? / Mau tambah apa lagi / Ada yang lain
+在这里吃还是打包？/ 堂食还是打包 / 在这里吃还是带走 / 这里吃还是带走 | For here or to go? / Is that for here or to go / Eat in or take away / Dine in or takeaway / Take away or eat in | Makan di sini atau dibungkus? / Makan sini atau bungkus / Mau makan di sini atau dibungkus / Dibungkus atau makan di sini
+打包，谢谢 / 打包带走 / 打包 / 带走 / 我要打包 / 帮我打包 / 请帮我打包 | To go, please / Takeaway please / To go / Take away | Dibungkus ya / Tolong dibungkus / Dibungkus / Bungkus / Dibungkus saja
+在这儿吃 / 在这里吃 / 堂食 / 这里吃 | For here, please / For here / Eat in / Dine in | Makan di sini aja / Makan di sini / Makan sini
+不要放辣，谢谢 / 不要辣 / 不要放辣 / 不辣 / 不要辣椒 / 不要放辣椒 / 我不吃辣 / 别放辣 | Not spicy, please / No chili please / I can't eat spicy food / Not spicy | Jangan pedas ya / Jangan pedas / Tidak pedas / Nggak pedas / Tidak pakai cabai
+能吃辣吗？ / 要辣吗？ / 要不要辣 / 能吃辣吗 / 吃辣吗 / 您吃辣吗 | Do you like it spicy? / Do you want it spicy? / Would you like it spicy / Spicy or not | Pakai pedas nggak? / Pedas atau tidak? / Mau pedas / Pakai pedas
+我对花生过敏 / 我花生过敏 | I'm allergic to peanuts / I am allergic to peanuts | Saya alergi kacang
+我吃素 / 我是素食者 / 我不吃肉 | I'm vegetarian / I am a vegetarian / I don't eat meat | Saya vegetarian / Saya tidak makan daging
+真好吃！ / 很好吃 / 好吃 / 太好吃了 / 真好吃 | This is so good! / It's delicious / Delicious / This is delicious / It's very good | Enak banget! / Enak sekali / Enak / Enak banget
+买单，谢谢 / 买单 / 我想买单 / 我要买单 / 结账 / 我想结账 / 我要结账 / 埋单 / 麻烦结账 | Could I get the check, please? / Check, please / The bill please / Can I have the bill / Can I get the check / Bill please / Check please | Minta bonnya ya / Minta bonnya / Minta bill / Mau bayar / Saya mau bayar
+麻烦来杯水 / 请给我一杯水 / 给我一杯水 / 麻烦给我一杯水 / 我要一杯水 / 请来一杯水 | Could I get some water, please? / A glass of water, please / Can I have a glass of water / Can I have some water / Water please | Minta air putih ya / Minta segelas air putih / Minta air putih / Saya mau air putih
+来杯咖啡，谢谢 / 我要一杯咖啡 / 一杯咖啡 / 来一杯咖啡 | Can I get a coffee, please? / A coffee, please / One coffee please / I would like a cup of coffee please / I'd like a cup of coffee / A cup of coffee please | Kopi satu ya / Saya mau pesan satu kopi / Saya mau satu kopi / Pesan satu kopi / Kopi satu
+来两杯咖啡，谢谢 / 我要两杯咖啡 / 两杯咖啡 / 来两杯咖啡 | Can I get two coffees, please? / Two coffees, please / Two cups of coffee please / I'd like two coffees | Kopi dua ya / Saya mau pesan dua kopi / Saya mau pesan 2 kopi / Saya mau dua kopi / Saya mau 2 kopi / Pesan dua kopi / Kopi dua
+你好，我办入住 / 我要办理入住 / 我想办理入住 / 办理入住 | Hi, I'd like to check in / I'd like to check in / I would like to check in / Check in please | Saya mau check-in / Mau check in
+你好，我退房 / 我要退房 / 我想退房 / 退房 | Hi, I'm checking out / I'd like to check out / I would like to check out / Check out please | Saya mau check-out / Mau check out
+您住几晚？ / 您要住多久？ / 你要住几晚 / 住几晚 / 住多久 / 您住几晚 | How many nights are you staying? / How long will you stay? / How long will you be staying / How many nights / For how many nights | Mau menginap berapa malam? / Mau menginap berapa lama? / Berapa malam / Menginap berapa malam
+我住两晚 / 我想住两晚 / 我要住两晚 / 住两晚 / 两晚 | I'm staying two nights / I'd like to stay for two nights / Two nights / For two nights / I'll stay two nights | Saya menginap dua malam / Saya mau menginap dua malam / Dua malam
+退房时间是十一点 / 十一点退房 | Check-out is at eleven / Check-out is at 11 / Check-out time is eleven | Check-out jam sebelas / Check-out jam 11
+房间里没热水 / 房间里没有热水 / 没有热水 | There's no hot water in my room / There's no hot water in the room / There is no hot water / No hot water | Di kamar nggak ada air panas / Tidak ada air panas di kamar / Tidak ada air panas
+空调好像坏了 / 空调坏了 / 空调不能用 / 空调不工作 | I think the AC's broken / The air conditioner isn't working / The air conditioning doesn't work / The AC is not working | AC-nya kayaknya rusak / AC-nya rusak / AC rusak / AC-nya tidak dingin
+Wi-Fi密码是多少呀？ / Wi-Fi密码是多少？ / 无线密码是多少 / WiFi密码 / 网络密码是多少 | What's the Wi-Fi password? / What is the Wi-Fi password / Wi-Fi password please | Password Wi-Fi-nya apa? / Apa kata sandi Wi-Fi-nya? / Password wifi-nya apa / Apa password wifi
+麻烦看一下护照 / 请出示护照 / 请给我看一下护照 / 护照看一下 / 看一下您的护照 | Can I see your passport, please? / May I see your passport? / Can I see your passport / Your passport please / Passport please | Boleh lihat paspornya? / Minta paspornya / Paspornya mana
+麻烦在这儿签个名 / 请在这里签名 / 在这里签名 / 请签名 / 在这里签字 / 请签字 | Just sign here, please / Please sign here / Sign here please / Sign here | Tanda tangan di sini ya / Tolong tanda tangan di sini / Tanda tangan di sini
+能帮我拍张照吗？ / 可以帮我拍照吗？ / 能帮我拍张照吗 / 可以帮我拍张照吗 / 帮我拍张照 / 能帮我拍照吗 / 可以帮我们拍照吗 | Could you take a photo for me? / Could you take a photo of me? / Can you take a picture of me / Can you take a photo for me / Could you take a picture of us | Boleh tolong fotoin saya? / Bisa tolong fotokan saya? / Bisa fotokan saya / Tolong fotokan
+这儿能拍照吗？ / 这里可以拍照吗？ / 可以拍照吗 / 能拍照吗 | Is it okay to take photos here? / Can I take photos here? / May I take a photo / Can I take a picture | Boleh foto di sini? / Boleh foto
+能帮我一下吗？ / 请帮帮我 / 帮帮我 / 请帮我 / 能帮我一下吗 / 你能帮我吗 / 可以帮我吗 | Could you help me out? / Please help me / Can you help me / Could you help me / Help me | Bisa tolong bantu saya? / Tolong bantu saya / Bisa bantu saya / Tolong saya
+救命 / 救命啊 | Help! / Somebody help | Tolong! / Tolong tolong
+请叫救护车 / 叫救护车 / 快叫救护车 / 帮我叫救护车 | Please call an ambulance / Call an ambulance | Tolong panggil ambulans / Panggil ambulans
+请报警 / 报警 / 帮我报警 / 叫警察 | Please call the police / Call the police | Tolong panggil polisi / Panggil polisi
+我有点不舒服 / 我不舒服 / 我身体不舒服 / 我生病了 | I'm not feeling well / I don't feel well / I feel sick / I'm sick | Saya kurang enak badan / Saya tidak enak badan / Saya sakit
+怎么啦？ / 你怎么了？ / 怎么了 / 出什么事了 | What's wrong? / What happened / What's the matter | Kenapa? / Ada apa? / Kenapa
+你没事吧？ / 你还好吗？ / 你没事吧 / 没事吧 | Are you okay? / Are you all right / Are you OK | Kamu nggak apa-apa? / Kamu tidak apa-apa? / Anda baik-baik saja / Kamu baik-baik saja
+哪里疼？/ 哪里痛 / 你哪里不舒服 / 哪里不舒服 / 你哪里疼 | Where does it hurt? / Where is the pain | Sakit di mana? / Bagian mana yang sakit / Yang sakit di mana
+我头疼 / 我头痛 / 头疼 / 头痛 | I have a headache / My head hurts | Saya sakit kepala / Kepala saya sakit
+我肚子疼 / 我肚子痛 / 肚子疼 / 肚子痛 | I have a stomachache / My stomach hurts | Perut saya sakit / Saya sakit perut
+我护照丢了 / 我的护照丢了 / 护照丢了 | I lost my passport / I've lost my passport | Paspor saya hilang / Saya kehilangan paspor
+我钱包丢了 / 我的钱包丢了 / 我的钱包被偷了 / 钱包丢了 | I lost my wallet / I've lost my wallet / My wallet was stolen | Dompet saya hilang / Saya kehilangan dompet
+我手机没电了 / 手机没电了 | My phone is dead / My phone died / My phone is out of battery | HP saya habis baterai / Baterai HP saya habis
+
+# 换词：引擎常译错的说法先换掉。只收实测有改善的。左边是正则。
+zh> ^麻烦(你|您)? = 请
+zh> ^去(.{2,8})怎么走 = 怎么去$1
+zh> ^(.{2,8})怎么走 = 怎么去$1
+zh> ([0-9]{1,2}):00 = $1点
+zh> 刷卡 = 用信用卡
+zh> 大一号 = 更大尺寸
+zh> 便宜(一)?点吗 = 给折扣吗
+zh> 想住(?=.{1,2}[天晚]) = 想入住
+zh> 再说一遍 = 重复一次
+id> \b(satu|dua|tiga|empat|lima|[0-9]+) (kopi|teh)\b = $1 cangkir $2
+id> \bsudah habis\b = sudah terjual habis
+id> \bdi sebelah\b = di sisi

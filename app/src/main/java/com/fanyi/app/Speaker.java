@@ -2,9 +2,12 @@ package com.fanyi.app;
 
 import android.content.Context;
 import android.media.MediaPlayer;
+import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
@@ -23,6 +26,9 @@ final class Speaker {
     private int state; // 0 初始化中, 1 可用, -1 不可用
     private int seq;
     private Runnable waiting;
+    private Runnable local;   // 联网人声没成功时，改用离线人声再读
+    private boolean started;
+    private long localUntil;  // 网慢过一次，之后两分钟直接用离线人声
     private Done done;
     private MediaPlayer player;
 
@@ -35,14 +41,33 @@ final class Speaker {
             if (w != null) w.run();
         }), "com.google.android.tts");
         tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
-            @Override public void onStart(String id) {}
+            @Override public void onStart(String id) { main.post(() -> { if (id.equals(String.valueOf(seq))) { started = true; if (BuildConfig.DEBUG) android.util.Log.i("fanyi", "VOICE start"); } }); }
             @Override public void onDone(String id) { end(id, null); }
             @Override public void onError(String id) { end(id, "朗读失败，请检查手机的文字转语音设置"); }
         });
     }
 
     private void end(String id, String problem) {
-        main.post(() -> { if (id.equals(String.valueOf(seq))) finish(problem); });
+        main.post(() -> {
+            if (!id.equals(String.valueOf(seq))) return;
+            if (problem != null && local != null) fallBack(); else finish(problem);
+        });
+    }
+
+    private void fallBack() {
+        localUntil = SystemClock.elapsedRealtime() + 120_000;
+        Runnable r = local;
+        local = null;
+        seq++;
+        tts.stop();
+        r.run();
+    }
+
+    private boolean online() {
+        if (SystemClock.elapsedRealtime() < localUntil) return false;
+        ConnectivityManager m = ctx.getSystemService(ConnectivityManager.class);
+        NetworkCapabilities c = m.getNetworkCapabilities(m.getActiveNetwork());
+        return c != null && c.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
     }
 
     private void finish(String problem) {
@@ -54,25 +79,31 @@ final class Speaker {
     void speak(String text, Locale locale, boolean male, Done d) {
         stop();
         done = d;
-        if (state == 0) waiting = () -> speakNow(text, locale, male);
-        else speakNow(text, locale, male);
+        if (state == 0) waiting = () -> speakNow(text, locale, male, online());
+        else speakNow(text, locale, male, online());
     }
 
-    private void speakNow(String text, Locale locale, boolean male) {
+    private void speakNow(String text, Locale locale, boolean male, boolean online) {
         if (state != 1) { finish("手机没有可用的文字转语音引擎"); return; }
         if (tts.setLanguage(locale) < TextToSpeech.LANG_AVAILABLE) {
             finish("手机缺少这种语言的语音包，可在系统“文字转语音”里下载");
             return;
         }
         float pitch = 1f;
-        if (locale.getLanguage().equals("zh")) { // 外语用系统默认声音
-            Voice v = Voices.pick(tts, locale, male);
+        Voice v = Voices.pick(tts, locale, male, online);
+        local = null;
+        if (v != null || locale.getLanguage().equals("zh")) { // 没挑过声音的外语用系统默认
             if (BuildConfig.DEBUG) android.util.Log.i("fanyi", "VOICE " + (v == null ? "none" : v.getName()));
             if (v != null) tts.setVoice(v);
             else if (male) pitch = 0.72f; // 找不到男声时降低音调代替
         }
         tts.setPitch(pitch);
         String key = String.valueOf(++seq);
+        if (v != null && v.isNetworkConnectionRequired()) {
+            started = false;
+            local = () -> speakNow(text, locale, male, false);
+            main.postDelayed(() -> { if (key.equals(String.valueOf(seq)) && !started && local != null) fallBack(); }, 2000); // 网慢就不等了
+        }
         if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, new Bundle(), key) != TextToSpeech.SUCCESS) finish("朗读失败");
     }
 
@@ -95,7 +126,7 @@ final class Speaker {
     void stop() {
         seq++;
         done = null;
-        waiting = null;
+        waiting = local = null;
         if (state == 1) tts.stop();
         if (player != null) { player.release(); player = null; }
     }

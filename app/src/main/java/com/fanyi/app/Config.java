@@ -21,13 +21,16 @@ final class Config {
         {"越南语", "vi-VN", "vi", "vi-VN-HoaiMyNeural", "vi-VN-NamMinhNeural"},
         {"印尼语", "id-ID", "id", "id-ID-GadisNeural", "id-ID-ArdiNeural"},
     };
-    static final int TW = 0, CN = 1, YUE = 2;
-    static final String[] CHINESE = {"台湾腔", "普通话", "粤语"};
-    static final String[] ZH_TAG = {"zh-TW", "zh-CN", "zh-HK"};
+    /** 直接列出来的外语，也是配了常用句的外语。 */
+    static boolean isMain(int i) { return FOREIGN[i][2].equals("en") || FOREIGN[i][2].equals("id"); }
+    static final int TW = 0, CN = 1, YUE = 2, BEIJING = 3;
+    static final String[] CHINESE = {"台湾腔", "普通话", "粤语", "北京话"};
+    static final String[] ZH_TAG = {"zh-TW", "zh-CN", "zh-HK", "zh-CN"};
     static final String[][] ZH_AZURE = {
         {"zh-TW-HsiaoChenNeural", "zh-TW-YunJheNeural"},
         {"zh-CN-XiaoxiaoNeural", "zh-CN-YunxiNeural"},
         {"zh-HK-HiuGaaiNeural", "zh-HK-WanLungNeural"},
+        {"zh-CN-XiaoxiaoNeural", "zh-CN-YunxiNeural"},
     };
     static final int AUTO = 0, TO_ZH = 1, TO_FOREIGN = 2;
 
@@ -38,8 +41,8 @@ final class Config {
 
     Config(Context c) {
         p = c.getSharedPreferences("config", Context.MODE_PRIVATE);
-        foreign = Math.min(p.getInt("foreign", BuildConfig.INDONESIAN ? 11 : 0), FOREIGN.length - 1);
-        chinese = p.getInt("chinese", TW);
+        foreign = find(p.getString("language", oldLanguage()));
+        chinese = BuildConfig.INDONESIAN ? p.getInt("chinese", TW) : CN; // 通用版只用标准普通话
         direction = p.getInt("direction", AUTO);
         male = p.getBoolean("male", false);
         cloud = p.getBoolean("cloud", false);
@@ -47,8 +50,19 @@ final class Config {
         region = p.getString("region", "");
     }
 
+    /** 1.2 及以前存的是序号，按当时的顺序换算。 */
+    private String oldLanguage() {
+        String[] old = {"en", "ja", "ko", "fr", "de", "es", "pt", "it", "ru", "th", "vi", "id"};
+        return old[Math.max(0, Math.min(p.getInt("foreign", BuildConfig.INDONESIAN ? 11 : 0), old.length - 1))];
+    }
+
+    private static int find(String code) {
+        for (int i = 0; i < FOREIGN.length; i++) if (FOREIGN[i][2].equals(code)) return i;
+        return BuildConfig.INDONESIAN ? FOREIGN.length - 1 : 0; // 选过的语言已删除时，回到本版默认
+    }
+
     void save() {
-        p.edit().putInt("foreign", foreign).putInt("chinese", chinese).putInt("direction", direction)
+        p.edit().putString("language", foreignCode()).putInt("chinese", chinese).putInt("direction", direction)
             .putBoolean("male", male).putBoolean("cloud", cloud)
             .putString("key", key).putString("region", region).apply();
     }

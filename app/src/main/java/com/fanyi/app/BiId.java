@@ -10,7 +10,7 @@ final class BiId {
         String[] t = {
             "英语", "Inggris", "日语", "Jepang", "韩语", "Korea", "法语", "Prancis", "德语", "Jerman", "西班牙语", "Spanyol",
             "葡萄牙语", "Portugis", "意大利语", "Italia", "俄语", "Rusia", "泰语", "Thai", "越南语", "Vietnam", "印尼语", "Indonesia",
-            "台湾腔", "Taiwan", "普通话", "Mandarin", "粤语", "Kanton", "男声", "Pria", "女声", "Wanita",
+            "台湾腔", "Taiwan", "普通话", "Mandarin", "粤语", "Kanton", "北京话", "Beijing", "男声", "Pria", "女声", "Wanita",
             "自动", "Otomatis", "设置", "Setelan", "外语", "Bahasa asing", "中文", "Bahasa Tionghoa", "保存", "Simpan", "取消", "Batal",
             "按一下开始说话", "Ketuk untuk bicara", "正在听，再按一下停止", "Mendengarkan, ketuk untuk berhenti", "正在翻译", "Menerjemahkan",
             "正在朗读，读完继续听", "Membacakan, lalu lanjut mendengarkan", "正在朗读", "Membacakan",
@@ -31,6 +31,8 @@ final class BiId {
             "请在弹窗里点下载（已经装好的会直接跳过）", "Ketuk Unduh di jendela pop-up (yang sudah terpasang dilewati)",
             "语音识别包没有下载成功，请检查网络后再按一次", "Unduhan gagal. Periksa jaringan lalu ketuk lagi.",
             "缺少语音识别包，请在系统设置的“语音”里下载这种语言", "Paket suara belum ada. Unduh di pengaturan suara sistem.",
+            "更多语言", "Bahasa lainnya", "正在下载翻译包，只需一次", "Mengunduh paket terjemahan, hanya sekali",
+            "翻译包已就绪，可以说话了", "Paket terjemahan siap, silakan bicara",
             "翻译包下载失败，首次使用请先联网", "Paket terjemahan gagal diunduh. Sambungkan internet untuk pemakaian pertama.",
             "翻译失败，请再说一遍", "Terjemahan gagal, silakan ulangi",
             "连接失败，请检查网络和设置", "Koneksi gagal. Periksa jaringan dan setelan.",

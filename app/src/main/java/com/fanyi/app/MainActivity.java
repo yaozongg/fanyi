@@ -28,6 +28,8 @@ import android.widget.TextView;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.List;
 
 /** 打开即收音；再次打开（按键、快捷开关）或点圆钮停止。 */
 @SuppressWarnings("deprecation")
@@ -135,7 +137,7 @@ public class MainActivity extends Activity implements Session.View {
 
         LinearLayout top = new LinearLayout(this);
         foreign = chip(top, this::chooseForeign);
-        chinese = chip(top, this::chooseChinese);
+        if (BuildConfig.INDONESIAN) chinese = chip(top, this::chooseChinese);
         voice = chip(top, () -> { cfg.male = !cfg.male; changed(true); });
         chip(top, this::settings).setText(Bi.of("设置"));
         root.addView(top);
@@ -237,7 +239,7 @@ public class MainActivity extends Activity implements Session.View {
 
     @Override public void configChanged() {
         foreign.setText(Bi.of(cfg.foreignName()));
-        chinese.setText(Bi.of(Config.CHINESE[cfg.chinese]));
+        if (chinese != null) chinese.setText(Bi.of(Config.CHINESE[cfg.chinese]));
         voice.setText(Bi.of(cfg.male ? "男声" : "女声"));
         String[] names = {"自动", cfg.foreignName() + "→中", "中→" + cfg.foreignName()};
         String en = Bi.en(cfg.foreignName()), id = Bi.id(cfg.foreignName());
@@ -258,7 +260,7 @@ public class MainActivity extends Activity implements Session.View {
         session.prepare();
         message("");
         if (session.isOn()) session.restart();
-        else if (preview) session.replay("你好，很高兴认识你。", true);
+        else if (preview) session.replay(cfg.chinese == Config.BEIJING ? "您好，今儿认识您特高兴。" : "你好，很高兴认识你。", true);
     }
 
     private TextView title(String zh) {
@@ -268,12 +270,21 @@ public class MainActivity extends Activity implements Session.View {
         return t;
     }
 
+    /** 平时只列常用的两种（和正在用的），其余收在“更多语言”里。 */
     private void chooseForeign() {
-        String[] n = new String[Config.FOREIGN.length];
-        for (int i = 0; i < n.length; i++) n[i] = Config.FOREIGN[i][0];
-        new AlertDialog.Builder(this).setCustomTitle(title("外语")).setSingleChoiceItems(Bi.all(n), cfg.foreign, (d, i) -> {
-            cfg.foreign = i;
+        List<Integer> main = new ArrayList<>(), more = new ArrayList<>();
+        for (int i = 0; i < Config.FOREIGN.length; i++) (Config.isMain(i) || i == cfg.foreign ? main : more).add(i);
+        pickForeign("外语", main, more);
+    }
+
+    private void pickForeign(String title, List<Integer> list, List<Integer> more) {
+        String[] n = new String[list.size() + (more == null ? 0 : 1)];
+        for (int i = 0; i < list.size(); i++) n[i] = Config.FOREIGN[list.get(i)][0];
+        if (more != null) n[list.size()] = "更多语言";
+        new AlertDialog.Builder(this).setCustomTitle(title(title)).setSingleChoiceItems(Bi.all(n), list.indexOf(cfg.foreign), (d, i) -> {
             d.dismiss();
+            if (i == list.size()) { pickForeign("更多语言", more, null); return; }
+            cfg.foreign = list.get(i);
             changed(false);
         }).show();
     }

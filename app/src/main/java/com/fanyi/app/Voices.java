@@ -8,11 +8,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-/** 在 Google 语音包里挑中文男声、女声。 */
+/** 在 Google 语音包里按性别挑最自然的声音。编号没有官方性别标注，用 tools/pitch.py 实测过音高。 */
 final class Voices {
-    /** Google 语音包的内部编号（没有官方性别标注）。 */
-    private static final List<String> FEMALE = Arrays.asList("ctc", "ccc", "ssa", "yuc", "yue", "jar");
-    private static final List<String> MALE = Arrays.asList("ctd", "cte", "ccd", "cce", "yud", "yuf");
+    private static final List<String> FEMALE = Arrays.asList("ctc", "ccc", "ssa", "yuc", "yue", "jar", "iob", "tpf", "sfg", "dfz", "idc", "ism", "kob");
+    private static final List<String> MALE = Arrays.asList("ctd", "cte", "ccd", "cce", "yud", "yuf", "iol", "tpd", "iom", "idd", "ide", "koc", "kod");
 
     /** cmn-tw-x-ctd-local → ctd */
     static String id(Voice v) {
@@ -20,15 +19,14 @@ final class Voices {
         return a.length > 3 && a[2].equals("x") ? a[3] : "";
     }
 
-    static boolean isMale(Voice v) { return v != null && MALE.contains(id(v)); }
-
-    static boolean matches(Voice v, Locale want) {
-        String lang = v.getLocale().getLanguage();
-        return (lang.equals("zh") || lang.equals("cmn") || lang.equals("yue"))
-            && v.getLocale().getCountry().equals(want.getCountry());
+    private static boolean matches(Voice v, Locale want) {
+        String l = v.getLocale().getLanguage(), w = want.getLanguage();
+        boolean same = w.equals("zh") ? l.equals("zh") || l.equals("cmn") || l.equals("yue") : l.equals(w);
+        return same && v.getLocale().getCountry().equals(want.getCountry());
     }
 
-    static Voice pick(TextToSpeech tts, Locale locale, boolean male) {
+    /** online：联网人声音质和语调更好，有网时优先。 */
+    static Voice pick(TextToSpeech tts, Locale locale, boolean male, boolean online) {
         Set<Voice> all;
         try { all = tts.getVoices(); } catch (RuntimeException e) { return null; }
         if (all == null) return null;
@@ -37,10 +35,11 @@ final class Voices {
         int bestScore = Integer.MAX_VALUE;
         for (Voice v : all) {
             if (!matches(v, locale) || !ids.contains(id(v))) continue;
+            if (v.isNetworkConnectionRequired() && !online) continue;
             Set<String> f = v.getFeatures();
             int score = ids.indexOf(id(v));
-            if (v.isNetworkConnectionRequired()) score += 10;
-            if (f != null && f.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) score += 20;
+            if (online && !v.isNetworkConnectionRequired()) score += 20;
+            if (f != null && f.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) score += 40;
             if (score < bestScore) { best = v; bestScore = score; }
         }
         return best;

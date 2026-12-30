@@ -14,7 +14,7 @@ final class Bi {
         String[] t = {
             "英语", "English", "日语", "Japanese", "韩语", "Korean", "法语", "French", "德语", "German", "西班牙语", "Spanish",
             "葡萄牙语", "Portuguese", "意大利语", "Italian", "俄语", "Russian", "泰语", "Thai", "越南语", "Vietnamese", "印尼语", "Indonesian",
-            "台湾腔", "Taiwanese", "普通话", "Mandarin", "粤语", "Cantonese", "男声", "Male", "女声", "Female",
+            "台湾腔", "Taiwanese", "普通话", "Mandarin", "粤语", "Cantonese", "北京话", "Beijing", "男声", "Male", "女声", "Female",
             "自动", "Auto", "设置", "Settings", "外语", "Foreign language", "中文", "Chinese", "保存", "Save", "取消", "Cancel",
             "按一下开始说话", "Tap to speak", "正在听，再按一下停止", "Listening, tap to stop", "正在翻译", "Translating",
             "正在朗读，读完继续听", "Speaking, will keep listening", "正在朗读", "Speaking",
@@ -35,6 +35,8 @@ final class Bi {
             "请在弹窗里点下载（已经装好的会直接跳过）", "Tap Download in the pop-up (installed packs are skipped)",
             "语音识别包没有下载成功，请检查网络后再按一次", "Download failed. Check the network and tap again.",
             "缺少语音识别包，请在系统设置的“语音”里下载这种语言", "Speech pack missing. Download it in system voice settings.",
+            "更多语言", "More languages", "正在下载翻译包，只需一次", "Downloading translation pack, only once",
+            "翻译包已就绪，可以说话了", "Translation pack ready, go ahead",
             "翻译包下载失败，首次使用请先联网", "Translation pack download failed. Connect to the internet for first use.",
             "翻译失败，请再说一遍", "Translation failed, please say it again",
             "连接失败，请检查网络和设置", "Connection failed. Check the network and settings.",

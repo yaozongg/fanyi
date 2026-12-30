@@ -33,7 +33,7 @@ final class Session {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newCachedThreadPool();
     private final Listener listener;
-    private final Offline offline = new Offline();
+    private final Offline offline;
     private final Speaker speaker;
 
     private Phase phase = Phase.IDLE;
@@ -47,13 +47,16 @@ final class Session {
         ctx = c;
         this.cfg = cfg;
         view = v;
+        offline = new Offline(c);
         listener = new Listener(c);
         speaker = new Speaker(c);
         prepare();
     }
 
     /** 选项改变后调用。 */
-    void prepare() { if (!cfg.cloud) offline.use(cfg.foreignCode()); }
+    void prepare() { if (!cfg.cloud) offline.use(cfg.foreignCode(), this::notice); }
+
+    private void notice(String text) { main.post(() -> view.message(text)); }
 
     boolean isOn() { return on; }
 
@@ -140,10 +143,16 @@ final class Session {
         set(Phase.WORKING);
         int t = turn;
         String zhTag = cfg.zhRecognizeTag(), foTag = cfg.foreignTag();
-        replay(pcm, zhTag, t, 0, (zh, zc) -> replay(pcm, foTag, t, 0, (fo, fc) -> {
-            boolean chinese = Judge.isChinese(zh, zc, fo, fc);
-            heard(chinese ? zh : fo, chinese ? zhTag : foTag);
-        }));
+        replay(pcm, zhTag, t, 0, (zh, zc) -> {
+            if (BuildConfig.DEBUG) Log.i("fanyi", "HEAR zh " + zc + " " + zh);
+            boolean known = offline.knows(Config.simplified(zh), true);
+            if (known) { heard(zh, zhTag); return; } // 是常用句，不必再用外语识别一遍
+            replay(pcm, foTag, t, 0, (fo, fc) -> {
+                if (BuildConfig.DEBUG) Log.i("fanyi", "HEAR fo " + fc + " " + fo);
+                boolean chinese = !offline.knows(fo, false) && Judge.isChinese(zh, zc, fo, fc);
+                heard(chinese ? zh : fo, chinese ? zhTag : foTag);
+            });
+        });
     }
 
     private interface Heard { void on(String text, float confidence); }
@@ -162,6 +171,8 @@ final class Session {
                 ended[0] = true;
                 if (error == 0) next.on(text, c);
                 else if (offline && (error == 12 || error == 13)) { online.add(tag); replay(pcm, tag, t, tries, next); }
+                // 谷歌的离线识别被打断后可能一直报忙，联网识别不受影响
+                else if (offline && error == 8 && tries >= 1) { online.add(tag); replay(pcm, tag, t, 0, next); }
                 else if (transientError(error) && tries < 2)
                     main.postDelayed(() -> { if (t == turn) replay(pcm, tag, t, tries + 1, next); }, 300);
                 else failed(error);
@@ -230,16 +241,18 @@ final class Session {
         String source = toChinese ? text : show(text);
         if (cfg.cloud) {
             String zh = cfg.chinese == Config.YUE ? "yue" : "zh-Hans", fo = cfg.foreignCode();
+            String heard = !toChinese && cfg.chinese == Config.BEIJING ? Beijing.toWritten(Config.simplified(text)) : text;
             io.execute(() -> {
                 try {
-                    String s = Azure.translate(cfg, text, toChinese ? fo : zh, toChinese ? zh : fo);
+                    String s = Azure.translate(cfg, heard, toChinese ? fo : zh, toChinese ? zh : fo);
                     main.post(() -> { if (t == turn) say(source, s, toChinese); });
                 } catch (Exception e) { main.post(() -> { if (t == turn) fail(reason(e)); }); }
             });
         } else {
-            offline.use(cfg.foreignCode());
+            offline.use(cfg.foreignCode(), this::notice);
             String plain = toChinese ? text : Config.simplified(text);
             if (!toChinese && cfg.chinese == Config.YUE) plain = Cantonese.toWritten(plain);
+            if (!toChinese && cfg.chinese == Config.BEIJING) plain = Beijing.toWritten(plain);
             offline.translate(plain, toChinese, (s, problem) -> {
                 if (t != turn) return;
                 if (problem != null) fail(problem); else say(source, s, toChinese);
@@ -250,7 +263,9 @@ final class Session {
     /** 粤语显示繁体，其余显示简体。 */
     private String show(String zh) { return cfg.chinese == Config.YUE ? Config.traditional(zh) : Config.simplified(zh); }
 
-    private void say(String source, String result, boolean toChinese) {
+    private void say(String source, String translated, boolean toChinese) {
+        view.message("");
+        String result = toChinese && cfg.chinese == Config.BEIJING ? Beijing.toSpoken(Config.simplified(translated)) : translated;
         if (BuildConfig.DEBUG) Log.i("fanyi", "PAIR " + source + " => " + result);
         view.pair(source, toChinese ? show(result) : result, toChinese);
         read(result, toChinese);
@@ -275,7 +290,7 @@ final class Session {
             return;
         }
         Locale l = Locale.forLanguageTag(toChinese ? Config.ZH_TAG[cfg.chinese] : cfg.foreignTag());
-        speaker.speak(toChinese && cfg.chinese != Config.CN ? Config.traditional(text) : text, l, cfg.male, done);
+        speaker.speak(toChinese && (cfg.chinese == Config.TW || cfg.chinese == Config.YUE) ? Config.traditional(text) : text, l, cfg.male, done);
     }
 
     /** 重读一句，或试听声音。收音时不打断。 */

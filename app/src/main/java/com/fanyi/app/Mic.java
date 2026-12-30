@@ -29,36 +29,29 @@ final class Mic {
         if (rec.getState() != AudioRecord.STATE_INITIALIZED) { rec.release(); throw new IOException("麦克风被占用"); }
         ByteArrayOutputStream pcm = new ByteArrayOutputStream();
         short[] buf = new short[chunk];
-        double floor = 200;
-        int loud = 0, quiet = 0;
-        boolean speech = false;
+        Endpoint cut = new Endpoint();
         try {
             rec.startRecording();
-            for (int i = 0; i < 550 && !r.finish && !r.cancel; i++) {
+            while (!r.finish && !r.cancel) {
                 int n = rec.read(buf, 0, chunk);
                 if (n <= 0) throw new IOException("录音失败");
                 double sum = 0;
                 for (int k = 0; k < n; k++) sum += (double) buf[k] * buf[k];
-                double rms = Math.sqrt(sum / n);
-                level.on((float) rms);
-                boolean voiced = rms > Math.max(350, floor * 3);
-                if (!voiced) floor = floor * 0.9 + rms * 0.1;
-                loud = voiced ? loud + 1 : 0;
-                quiet = voiced ? 0 : quiet + 1;
-                if (loud >= 2) speech = true;
+                float rms = (float) Math.sqrt(sum / n);
+                level.on(rms);
                 ByteBuffer b = ByteBuffer.allocate(n * 2).order(ByteOrder.LITTLE_ENDIAN);
                 b.asShortBuffer().put(buf, 0, n);
                 pcm.write(b.array());
-                if (!speech && pcm.size() > RATE * 2) { // 开口前只保留最近半秒
+                boolean end = cut.add(rms);
+                if (!cut.speech && pcm.size() > RATE * 2) { // 开口前只保留最近半秒
                     byte[] all = pcm.toByteArray();
                     pcm.reset();
                     pcm.write(all, all.length - RATE, RATE);
                 }
-                if (speech && quiet >= 11) break;
-                if (!speech && i >= 100) break;
+                if (end) break;
             }
         } finally { rec.release(); }
-        return r.cancel || !speech ? null : pcm.toByteArray();
+        return r.cancel || !cut.speech ? null : pcm.toByteArray();
     }
 
     private Mic() {}
