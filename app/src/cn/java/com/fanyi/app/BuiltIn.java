@@ -43,23 +43,44 @@ final class BuiltIn {
     /** 自带的比手机的好：Supertonic 自然，而且男声女声都是真人声。 */
     static boolean better(Locale l) { return BuildConfig.CHINA_ID && !l.getLanguage().equals("zh"); }
 
+    private static String name(boolean zh, boolean male) { return zh ? "zh" : BuildConfig.CHINA_ID ? "st" : male ? "en-male" : "en-female"; }
+
+    private OfflineTts get(String name) throws IOException {
+        OfflineTts v = voices.get(name);
+        if (v == null) voices.put(name, v = load(name));
+        return v;
+    }
+
+    private GeneratedAudio make(String text, Locale locale, boolean male) throws IOException {
+        boolean zh = locale.getLanguage().equals("zh");
+        String name = name(zh, male);
+        OfflineTts v = get(name);
+        if (!name.equals("st")) return v.generate(text, 0, zh && male ? 1 / LOW : 1f);
+        GenerationConfig g = new GenerationConfig();
+        g.setSid(male ? 5 : 0);
+        g.setNumSteps(5);
+        g.setExtra(Map.of("lang", locale.toLanguageTag().substring(0, 2)));
+        return v.generateWithConfig(text, g);
+    }
+
+    /** 加载并空跑一次，不出声。 */
+    void warm(Locale l) {
+        io.execute(() -> {
+            boolean zh = l.getLanguage().equals("zh");
+            if (voices.containsKey(name(zh, false))) return;
+            try { make(zh ? "你好" : "Halo", l, false); } catch (Exception | UnsatisfiedLinkError e) { Log.w("fanyi", "warm", e); }
+        });
+    }
+
     void speak(String text, Locale locale, boolean male, Consumer<Boolean> done) {
         int t = ++turn;
         io.execute(() -> {
             boolean ok = false;
+            long t0 = System.currentTimeMillis();
             try {
-                boolean zh = locale.getLanguage().equals("zh"), low = zh && male;
-                String name = zh ? "zh" : BuildConfig.CHINA_ID ? "st" : male ? "en-male" : "en-female";
-                OfflineTts v = voices.get(name);
-                if (v == null) voices.put(name, v = load(name));
-                GeneratedAudio a;
-                if (name.equals("st")) {
-                    GenerationConfig g = new GenerationConfig();
-                    g.setSid(male ? 5 : 0);
-                    g.setNumSteps(5);
-                    g.setExtra(Map.of("lang", locale.toLanguageTag().substring(0, 2)));
-                    a = v.generateWithConfig(text, g);
-                } else a = v.generate(text, 0, low ? 1 / LOW : 1f);
+                boolean low = locale.getLanguage().equals("zh") && male;
+                GeneratedAudio a = make(text, locale, male);
+                if (BuildConfig.DEBUG) Log.i("fanyi", "SYNTH " + (System.currentTimeMillis() - t0) + "ms 时长 " + a.getSamples().length * 1000L / a.getSampleRate() + "ms");
                 ok = t != turn || play(a.getSamples(), Math.round(a.getSampleRate() * (low ? LOW : 1f)), t);
             } catch (Exception | UnsatisfiedLinkError e) { Log.w("fanyi", "voice", e); }
             if (t == turn) done.accept(ok);

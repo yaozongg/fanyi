@@ -1,6 +1,7 @@
 package com.fanyi.app;
 
 import android.content.Context;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
@@ -11,6 +12,7 @@ import org.json.JSONObject;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -166,6 +168,42 @@ final class Offline {
         });
     }
 
+    /** 用已经下载好的模型文件。先复制再校验，不影响下到一半的文件。 */
+    void importFrom(Uri uri, Consumer<String> notice) {
+        if (downloading) { notice.accept("翻译模型还没下载完"); return; }
+        downloading = true;
+        net.execute(() -> {
+            String problem = "这不是需要的模型文件，请选 Hy-MT3-1.8B-Q4_K_M.gguf";
+            File copy = new File(model.getPath() + ".import");
+            try (InputStream in = ctx.getContentResolver().openInputStream(uri)) {
+                if (ctx.getFilesDir().getUsableSpace() < SIZE + (200L << 20)) problem = "手机空间不够，需要空出 1.6 GB";
+                else {
+                    MessageDigest d = MessageDigest.getInstance("SHA-256");
+                    long at = 0;
+                    int shown = -1;
+                    try (OutputStream o = new FileOutputStream(copy)) {
+                        byte[] b = new byte[1 << 20];
+                        for (int n; !closed && at <= SIZE && (n = in.read(b)) > 0; ) {
+                            if (at == 0 && !(n > 3 && b[0] == 'G' && b[1] == 'G' && b[2] == 'U' && b[3] == 'F')) break; // 一眼就不是模型
+                            o.write(b, 0, n);
+                            d.update(b, 0, n);
+                            at += n;
+                            int p = (int) Math.min(100, at * 100 / SIZE);
+                            if (p != shown) { shown = p; notice.accept("正在导入翻译模型（" + p + "%）"); }
+                        }
+                    }
+                    if (at == SIZE && SHA.equals(hex(d)) && copy.renameTo(model)) {
+                        problem = null;
+                        new File(model.getPath() + ".part").delete();
+                    }
+                }
+            } catch (Exception e) { Log.w("fanyi", "import", e); problem = "读取文件失败，请重新选择"; }
+            finally { copy.delete(); downloading = false; }
+            notice.accept(problem == null ? "翻译模型已就绪，可以说话了" : problem);
+            if (problem == null) main.post(this::wake);
+        });
+    }
+
     private void fetch(File part, Consumer<String> notice) throws IOException {
         long at = part.length();
         HttpURLConnection h = (HttpURLConnection) new URL(URL).openConnection();
@@ -192,6 +230,10 @@ final class Offline {
             byte[] b = new byte[1 << 20];
             for (int n; (n = in.read(b)) > 0; ) d.update(b, 0, n);
         }
+        return hex(d);
+    }
+
+    private static String hex(MessageDigest d) {
         StringBuilder s = new StringBuilder();
         for (byte x : d.digest()) s.append(String.format("%02x", x));
         return s.toString();

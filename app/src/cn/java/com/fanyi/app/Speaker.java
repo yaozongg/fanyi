@@ -25,6 +25,7 @@ final class Speaker {
     private int state; // 0 初始化中, 1 可用, -1 没有
     private int seq;
     private Runnable waiting;
+    private Locale foreign;
     private Done done;
     private MediaPlayer player;
 
@@ -43,6 +44,7 @@ final class Speaker {
     private void ready(int s) {
         if (state != 0) return;
         state = s;
+        warm();
         Runnable w = waiting;
         waiting = null;
         if (w != null) w.run();
@@ -56,6 +58,17 @@ final class Speaker {
         if (d != null) d.on(problem);
     }
 
+    /** 选定外语后，把会用到的自带人声先加载好，第一句就不用等。 */
+    void prepare(Locale l) { foreign = l; if (state != 0) warm(); }
+
+    private void warm() {
+        for (Locale l : new Locale[]{foreign, Locale.CHINA})
+            if (l != null && BuiltIn.speaks(l) && !system(l)) builtIn.warm(l);
+    }
+
+    /** 手机自带的引擎会说，而且不比自带人声差。 */
+    private boolean system(Locale l) { return !BuiltIn.better(l) && state == 1 && tts.isLanguageAvailable(l) >= TextToSpeech.LANG_AVAILABLE; }
+
     void speak(String text, Locale locale, boolean male, Done d) {
         stop();
         done = d;
@@ -65,7 +78,7 @@ final class Speaker {
 
     private void speakNow(String text, Locale locale, boolean male) {
         String key = String.valueOf(++seq);
-        if (BuiltIn.better(locale) || state != 1 || tts.setLanguage(locale) < TextToSpeech.LANG_AVAILABLE) {
+        if (!system(locale) || tts.setLanguage(locale) < TextToSpeech.LANG_AVAILABLE) {
             if (BuiltIn.speaks(locale)) {
                 if (BuildConfig.DEBUG) Log.i("fanyi", "VOICE built-in " + locale);
                 builtIn.speak(text, locale, male, ok -> end(key, ok ? null : "朗读失败"));

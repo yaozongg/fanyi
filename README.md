@@ -8,11 +8,11 @@
 
 | 版本 | 适合谁 | 语言 | 安装包 |
 |---|---|---|---|
-| **安卓国内版** | 在中国大陆用，或手机没有谷歌服务 | 普通话 ↔ 英语，另有日语、韩语 | [fanyi-cn-1.9.apk](https://github.com/yaozongg/fanyi/releases/download/v1.10/fanyi-cn-1.9.apk)（339 MB） |
-| **安卓国内印尼版** | 同上，要说印尼语 | 普通话 ↔ 英语、印尼语；界面带印尼文 | [fanyi-cn-indo-1.10.apk](https://github.com/yaozongg/fanyi/releases/download/v1.10/fanyi-cn-indo-1.10.apk)（641 MB） |
-| **安卓通用版** | 手机有谷歌服务，能连谷歌 | 普通话 ↔ 英语、印尼语，另有 10 种外语按需下载 | [fanyi-1.8.apk](https://github.com/yaozongg/fanyi/releases/download/v1.10/fanyi-1.8.apk)（34 MB） |
-| **安卓印尼版** | 手机有谷歌服务，主要说印尼语 | 中文（台湾腔、普通话、粤语、北京话）↔ 印尼语、英语，另有 10 种外语按需下载；界面带印尼文 | [fanyi-indo-1.8.apk](https://github.com/yaozongg/fanyi/releases/download/v1.10/fanyi-indo-1.8.apk)（34 MB） |
-| **iPhone 版** | iOS 16 以上 | 普通话 ↔ 英语 | [fanyi-iphone-1.5.ipa](https://github.com/yaozongg/fanyi/releases/download/v1.10/fanyi-iphone-1.5.ipa)（12 MB） |
+| **安卓国内版** | 在中国大陆用，或手机没有谷歌服务 | 普通话 ↔ 英语，另有日语、韩语 | [fanyi-cn-1.11.apk](https://github.com/yaozongg/fanyi/releases/download/v1.11/fanyi-cn-1.11.apk)（338 MB） |
+| **安卓国内印尼版** | 同上，要说印尼语 | 普通话 ↔ 英语、印尼语；界面带印尼文 | [fanyi-cn-indo-1.11.apk](https://github.com/yaozongg/fanyi/releases/download/v1.11/fanyi-cn-indo-1.11.apk)（641 MB） |
+| **安卓通用版** | 手机有谷歌服务，能连谷歌 | 普通话 ↔ 英语、印尼语，另有 10 种外语按需下载 | [fanyi-1.8.apk](https://github.com/yaozongg/fanyi/releases/download/v1.11/fanyi-1.8.apk)（34 MB） |
+| **安卓印尼版** | 手机有谷歌服务，主要说印尼语 | 中文（台湾腔、普通话、粤语、北京话）↔ 印尼语、英语，另有 10 种外语按需下载；界面带印尼文 | [fanyi-indo-1.8.apk](https://github.com/yaozongg/fanyi/releases/download/v1.11/fanyi-indo-1.8.apk)（34 MB） |
+| **iPhone 版** | iOS 16 以上 | 普通话 ↔ 英语 | [fanyi-iphone-1.5.ipa](https://github.com/yaozongg/fanyi/releases/download/v1.11/fanyi-iphone-1.5.ipa)（12 MB） |
 
 四个安卓版可以同时安装，互不影响。
 
@@ -33,7 +33,8 @@
 ### 安卓国内版、国内印尼版
 1. 要求：安卓 10 以上、64 位。国内版要空闲空间 2 GB 以上，建议内存 8 GB 以上；国内印尼版要 3 GB 以上，建议内存 12 GB。
 2. 下载安装包并点开；系统提示“不允许安装未知应用”时，按提示允许。
-3. 打开后点“开始下载”，连着 Wi-Fi 等模型下完。中途断网或退出，下次会接着下。
+3. 打开后点“开始下载”，连着 Wi-Fi 等模型下完（1.35 GB）。中途断网或退出，下次会接着下。
+   已经有模型文件的，点“选择文件”导入，不用再下。文件可以从[魔搭](https://modelscope.cn/models/Tencent-Hunyuan/Hy-MT3-1.8B-GGUF/files)下载，或由别人传来，名字是 `Hy-MT3-1.8B-Q4_K_M.gguf`。
 4. 之后完全不联网也能用，录音和文字都留在手机上。
 
 ### 安卓通用版、印尼版
@@ -43,6 +44,18 @@
 
 ### iPhone 版
 用巨魔（TrollStore）安装；没有巨魔时用 Sideloadly 重签（免费账号 7 天要重装）。
+
+## 国内版有多快
+在三星 Galaxy Z Flip7（内存 12 GB）上实测国内印尼版，从判断你说完，到开始读出译文：
+
+| 说的话 | 等待 |
+|---|---|
+| 常用句 | 约 0.8 秒 |
+| 普通句子 | 约 1.5 秒 |
+| 二十多字的长句 | 约 3 秒 |
+| 对方说印尼语 | 约 2 秒 |
+
+判断你是否说完另需约 1 秒。选印尼语时，刚打开 app 的几秒内识别印尼语会慢一些。
 
 ## 按键启动
 - **三星**：设置 → 高级功能 → 侧键 → 双击 → 打开应用。
@@ -56,7 +69,7 @@
 - 各版本都可以在设置里改用自己的微软 Azure 账号，默认关闭。这条线路还没有实测。
 
 ## 已知不足
-- 国内版、国内印尼版：速度取决于手机，还没有在真手机上测过；中文男声是女声降调；国内印尼版说印尼语比说中文多等一会儿，因为要多识别一遍。
+- 国内版、国内印尼版：速度取决于手机，只在一台高端机上测过；偶尔会漏译或译得不够准；中文男声是女声降调；国内印尼版说印尼语比说中文多等一会儿，因为要多识别一遍。
 - 通用版、印尼版：常用句以外的长句靠 ML Kit，译文偏生硬，偶尔会错。
 - iPhone 版：只在 Mac 上跑通过流程，还没有在真 iPhone 上测过。
 

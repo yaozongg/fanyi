@@ -34,6 +34,7 @@ import java.util.List;
 /** 打开即收音；再次打开（按键、快捷开关）或点圆钮停止。 */
 @SuppressWarnings("deprecation")
 public class MainActivity extends Activity implements Session.View {
+    private static final int PICK_MODEL = 2;
     private Config cfg;
     private Session session;
     private TextView foreign, chinese, voice, partial, status;
@@ -301,10 +302,19 @@ public class MainActivity extends Activity implements Session.View {
     /** 国内版第一次使用：先说明要下载多大，同意了才下。 */
     private void askModel() {
         TextView t = text(15, R.color.ink);
-        t.setText(Bi.of("第一次使用要下载翻译模型，约 1.3 GB，建议连 Wi-Fi。下载后不联网也能翻译。常用句现在就能用。"));
+        t.setText(Bi.of("第一次使用要下载翻译模型，约 1.3 GB，建议连 Wi-Fi。下载后不联网也能翻译。常用句现在就能用。已经有模型文件的，点“选择文件”导入。"));
         t.setPadding(dp(24), dp(8), dp(24), 0);
         new AlertDialog.Builder(this).setCustomTitle(title("下载翻译模型")).setView(t).setNegativeButton(Bi.of("以后再说"), null)
+            .setNeutralButton(Bi.of("选择文件"), (d, w) -> {
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                try { startActivityForResult(i, PICK_MODEL); } catch (ActivityNotFoundException e) { message("手机没有文件选择器"); }
+            })
             .setPositiveButton(Bi.of("开始下载"), (d, w) -> session.downloadModel()).show();
+    }
+
+    @Override protected void onActivityResult(int code, int result, Intent data) {
+        super.onActivityResult(code, result, data);
+        if (code == PICK_MODEL && result == RESULT_OK && data != null && data.getData() != null) session.importModel(data.getData());
     }
 
     private void settings() {

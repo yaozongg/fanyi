@@ -76,6 +76,9 @@ final class Speaker {
         if (d != null) d.on(problem);
     }
 
+    /** 国内版提前加载自带人声，见 cn 目录。 */
+    void prepare(Locale foreign) {}
+
     void speak(String text, Locale locale, boolean male, Done d) {
         stop();
         done = d;

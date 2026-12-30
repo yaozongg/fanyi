@@ -79,6 +79,7 @@ final class Offline {
     // 国内版才需要自己管理模型，见 cn 目录
     boolean missing() { return false; }
     void download(Consumer<String> notice, Runnable done) {}
+    void importFrom(android.net.Uri uri, Consumer<String> notice) {}
     void wake() {}
     void rest() {}
 

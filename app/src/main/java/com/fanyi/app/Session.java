@@ -58,6 +58,7 @@ final class Session {
         if (cfg.cloud) return;
         listener.prepare(cfg.foreignCode());
         offline.use(cfg.foreignCode(), this::notice);
+        speaker.prepare(Locale.forLanguageTag(cfg.foreignTag()));
     }
 
     private void notice(String text) { main.post(() -> view.message(text)); }
@@ -65,6 +66,8 @@ final class Session {
     boolean needsModel() { return !cfg.cloud && offline.missing(); }
 
     void downloadModel() { abort(); offline.download(this::notice, () -> {}); }
+
+    void importModel(android.net.Uri uri) { abort(); offline.importFrom(uri, this::notice); }
 
     void shown() { offline.wake(); }
 

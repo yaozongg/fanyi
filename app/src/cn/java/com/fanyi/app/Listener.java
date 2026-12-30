@@ -37,8 +37,9 @@ final class Listener {
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private final ExecutorService slow = Executors.newSingleThreadExecutor(); // 印尼语引擎加载要几秒，单独放，不耽误中文
     private final Context ctx;
-    private OfflineRecognizer rec, indo; // 只在 io 线程碰
+    private OfflineRecognizer rec, indo; // 分别只在 io、slow 线程碰
 
     Listener(Context c) {
         ctx = c.getApplicationContext();
@@ -80,7 +81,7 @@ final class Listener {
     }
 
     /** 选定外语后提前准备。 */
-    void prepare(String foreign) { if (foreign.equals("id")) io.execute(this::loadIndonesian); }
+    void prepare(String foreign) { if (foreign.equals("id")) slow.execute(this::loadIndonesian); }
 
     private static String[] hear(OfflineRecognizer r, float[] x) {
         OfflineStream s = r.createStream();
@@ -101,8 +102,12 @@ final class Listener {
             for (int i = 0; i < x.length; i++) x[i] = b.get(i) / 32768f;
             String[] r = hear(rec, x);
             if (foreign.equals("id") && !r[0].isEmpty() && !r[1].equals("zh") && !r[1].equals("yue")) {
-                loadIndonesian();
-                r = new String[]{hear(indo, x)[0], "id"};
+                slow.execute(() -> {
+                    loadIndonesian();
+                    String t = hear(indo, x)[0];
+                    main.post(() -> d.on(t, "id"));
+                });
+                return;
             }
             String text = r[0], lang = r[1];
             main.post(() -> d.on(text, lang));
@@ -116,5 +121,5 @@ final class Listener {
     void finish() {}
     void cancel() {}
     void reset() {}
-    void close() { io.execute(() -> { if (rec != null) rec.release(); if (indo != null) indo.release(); rec = indo = null; }); io.shutdown(); }
+    void close() { io.execute(() -> { if (rec != null) rec.release(); rec = null; }); slow.execute(() -> { if (indo != null) indo.release(); indo = null; }); io.shutdown(); slow.shutdown(); }
 }
