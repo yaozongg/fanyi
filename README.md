@@ -2,9 +2,9 @@
 
 | 版本 | 语言 | 安装包 |
 |---|---|---|
-| 安卓通用版 | 标准普通话 ↔ 英语、印尼语，另有 10 种外语按需下载 | `翻译.apk` |
-| 安卓印尼版 | 中文（台湾腔、普通话、粤语、北京话）↔ 印尼语、英语，另有 10 种外语按需下载 | `翻译-印尼版.apk` |
-| iPhone 版 | 标准普通话 ↔ 英语 | `翻译-iPhone.ipa` |
+| 安卓通用版 | 标准普通话 ↔ 英语、印尼语，另有 10 种外语按需下载 | [fanyi-1.8.apk](https://github.com/yaozongg/fanyi/releases/download/v1.8/fanyi-1.8.apk) |
+| 安卓印尼版 | 中文（台湾腔、普通话、粤语、北京话）↔ 印尼语、英语，另有 10 种外语按需下载 | [fanyi-indo-1.8.apk](https://github.com/yaozongg/fanyi/releases/download/v1.8/fanyi-indo-1.8.apk) |
+| iPhone 版 | 标准普通话 ↔ 英语 | [fanyi-iphone-1.5.ipa](https://github.com/yaozongg/fanyi/releases/download/v1.8/fanyi-iphone-1.5.ipa) |
 
 常用句的准确译文在 `shared/phrases.txt`，三个版本共用，可以直接往里加。
 
